@@ -1,70 +1,83 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kurt Clyde L. Diana — UP Tacloban Digital Academic Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
+    /* UP Tacloban Heritage Palette */
     --up-maroon: #7B1113;
-    --up-maroon-deep: #52090B;
-    --up-maroon-mid: #96181B;
+    --up-maroon-deep: #4A0709;
+    --up-maroon-mid: #981B1E;
     --up-gold: #FFB81C;
-    --up-gold-deep: #C98A00;
+    --up-gold-deep: #B87B00;
     --up-gold-soft: rgba(255, 184, 28, 0.16);
-    --up-maroon-soft: rgba(123, 17, 19, 0.08);
-    --up-maroon-soft-2: rgba(123, 17, 19, 0.14);
-    --up-ring: rgba(123, 17, 19, 0.24);
+    --up-maroon-soft: rgba(123, 17, 19, 0.07);
+    --up-maroon-soft-2: rgba(123, 17, 19, 0.13);
+    --up-ring: rgba(123, 17, 19, 0.2);
 
-    --parchment-bg: #FAF7F2;
+    /* Contemporary Warm Alabaster & Glass Surfaces */
+    --parchment-bg: #F8F6F1;
     --surface: #FFFFFF;
-    --surface-tint: #F4EFE6;
-    --surface-tint-2: #EAE2D3;
-    --ink: #1A1615;
-    --ink-secondary: #433B39;
-    --ink-muted: #6E6360;
-    --rule: #E3DACB;
-    --rule-strong: #CFC3AF;
+    --surface-glass: rgba(255, 255, 255, 0.84);
+    --surface-tint: #F2EFE9;
+    --surface-tint-2: #E8E3D9;
+    --ink: #161413;
+    --ink-secondary: #423D3B;
+    --ink-muted: #706864;
+    --rule: rgba(22, 20, 19, 0.085);
+    --rule-strong: rgba(22, 20, 19, 0.15);
 
-    --ok: #166534;
-    --ok-soft: rgba(22, 101, 52, 0.11);
-    --warn: #8A5300;
-    --warn-soft: rgba(201, 138, 0, 0.14);
-    --danger: #B42318;
-    --danger-soft: rgba(180, 35, 24, 0.1);
+    /* Semantic Status Tokens */
+    --ok: #15803D;
+    --ok-soft: rgba(21, 128, 61, 0.1);
+    --warn: #92400E;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --danger: #B91C1C;
+    --danger-soft: rgba(185, 28, 28, 0.09);
 
-    --font-serif: "Newsreader", "Georgia", "Times New Roman", serif;
-    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    /* Typography */
+    --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    --shadow-card: 0 1px 2px rgba(26, 22, 21, 0.04), 0 6px 18px rgba(26, 22, 21, 0.04);
-    --shadow-float: 0 14px 34px rgba(82, 9, 11, 0.12);
-    --shadow-modal: 0 26px 68px rgba(26, 22, 21, 0.3);
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
+    /* Elevation & Radii */
+    --shadow-xs: 0 1px 2px rgba(22, 20, 19, 0.04);
+    --shadow-card: 0 1px 3px rgba(22, 20, 19, 0.04), 0 8px 24px -4px rgba(22, 20, 19, 0.05);
+    --shadow-float: 0 18px 40px -8px rgba(74, 7, 9, 0.14), 0 4px 12px rgba(22, 20, 19, 0.05);
+    --shadow-modal: 0 28px 72px -12px rgba(15, 10, 10, 0.36);
+    --radius-sm: 9px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 22px;
   }
 
   body.dark-reading {
-    --parchment-bg: #120E0E;
-    --surface: #1B1515;
-    --surface-tint: #241C1C;
-    --surface-tint-2: #2E2424;
-    --ink: #F7F2EE;
-    --ink-secondary: #D9CCC8;
-    --ink-muted: #A49490;
-    --rule: #342828;
-    --rule-strong: #4A3838;
+    --parchment-bg: #0F0D0D;
+    --surface: #181414;
+    --surface-glass: rgba(24, 20, 20, 0.84);
+    --surface-tint: #211B1B;
+    --surface-tint-2: #2C2424;
+    --ink: #F5F1EE;
+    --ink-secondary: #D4CBC7;
+    --ink-muted: #9A8E8A;
+    --rule: rgba(245, 241, 238, 0.09);
+    --rule-strong: rgba(245, 241, 238, 0.16);
 
-    --up-maroon: #C93236;
-    --up-maroon-deep: #7B1113;
-    --up-maroon-mid: #E0484C;
-    --up-gold: #FFC745;
+    --up-maroon: #D63A3E;
+    --up-maroon-deep: #6E0E11;
+    --up-maroon-mid: #E85155;
+    --up-gold: #FFCA4B;
     --up-gold-deep: #E5A91C;
-    --up-gold-soft: rgba(255, 199, 69, 0.15);
-    --up-maroon-soft: rgba(201, 50, 54, 0.16);
-    --up-maroon-soft-2: rgba(201, 50, 54, 0.24);
-    --up-ring: rgba(255, 199, 69, 0.25);
+    --up-gold-soft: rgba(255, 202, 75, 0.15);
+    --up-maroon-soft: rgba(214, 58, 62, 0.16);
+    --up-maroon-soft-2: rgba(214, 58, 62, 0.25);
+    --up-ring: rgba(255, 202, 75, 0.26);
 
     --ok: #4ADE80;
     --ok-soft: rgba(74, 222, 128, 0.14);
@@ -73,9 +86,10 @@
     --danger: #F87171;
     --danger-soft: rgba(248, 113, 113, 0.15);
 
-    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32);
-    --shadow-float: 0 14px 34px rgba(0, 0, 0, 0.5);
-    --shadow-modal: 0 26px 68px rgba(0, 0, 0, 0.72);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.36);
+    --shadow-float: 0 18px 42px rgba(0, 0, 0, 0.58);
+    --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.78);
   }
 
   * {
@@ -91,12 +105,22 @@
   body {
     margin: 0;
     background: var(--parchment-bg);
+    background-image:
+      radial-gradient(ellipse 80% 45% at 15% -5%, rgba(123, 17, 19, 0.055), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 88% 0%, rgba(255, 184, 28, 0.065), transparent 55%);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.55;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.22s ease, color 0.22s ease;
     overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  body.dark-reading {
+    background-image:
+      radial-gradient(ellipse 80% 45% at 15% -5%, rgba(214, 58, 62, 0.11), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 88% 0%, rgba(255, 202, 75, 0.06), transparent 55%);
   }
 
   button,
@@ -115,28 +139,30 @@
     outline-offset: 2px;
   }
 
-  /* UP Maroon + Gold Academic Top Bar */
+  /* Glassmorphic Sticky Top Header */
   .up-topbar {
     position: sticky;
     top: 0;
     z-index: 35;
-    background: var(--surface);
-    border-bottom: 3px solid var(--up-gold);
-    box-shadow: var(--shadow-card);
+    background: var(--surface-glass);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid var(--rule-strong);
+    box-shadow: var(--shadow-xs);
   }
 
   .up-accent-strip {
-    height: 4px;
-    background: linear-gradient(90deg, var(--up-maroon-deep) 0%, var(--up-maroon) 68%, var(--up-gold) 100%);
+    height: 3px;
+    background: linear-gradient(90deg, var(--up-maroon-deep) 0%, var(--up-maroon) 55%, var(--up-gold) 100%);
   }
 
   .topbar-inner {
-    max-width: 1280px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 13px 20px;
+    padding: 14px 24px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 13px;
   }
 
   .masthead-row {
@@ -150,20 +176,20 @@
   .brand-lockup {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 14px;
     min-width: 0;
   }
 
   .oblation-crest {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: linear-gradient(155deg, var(--up-maroon-deep) 0%, var(--up-maroon) 100%);
-    border: 1.5px solid var(--up-gold);
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: linear-gradient(150deg, var(--up-maroon-deep) 0%, var(--up-maroon) 100%);
+    border: 1.5px solid rgba(255, 184, 28, 0.85);
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    box-shadow: 0 3px 10px rgba(82, 9, 11, 0.22);
+    box-shadow: 0 6px 16px -4px rgba(82, 9, 11, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
 
   .brand-copy {
@@ -172,9 +198,9 @@
 
   .brand-kicker {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--up-maroon);
     white-space: nowrap;
@@ -183,36 +209,37 @@
   }
 
   .brand-title {
-    margin: 1px 0 0;
+    margin: 2px 0 0;
     font-family: var(--font-serif);
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.2;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
   }
 
-  /* Mode Switcher & Controls */
+  /* Segmented Mode Switcher & Buttons */
   .header-right {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     flex-wrap: wrap;
   }
 
   .mode-switcher {
     display: inline-flex;
     background: var(--surface-tint);
-    border: 1px solid var(--rule-strong);
-    border-radius: 10px;
-    padding: 3px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 3.5px;
     gap: 3px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
   }
 
   .mode-tab {
     border: 0;
     background: transparent;
-    padding: 6px 12px;
-    border-radius: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
     font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
@@ -220,77 +247,87 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.15s ease;
+    transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
     white-space: nowrap;
+  }
+
+  .mode-tab:hover:not(.active) {
+    color: var(--ink);
+    background: rgba(123, 17, 19, 0.05);
   }
 
   .mode-tab.active {
     background: var(--up-maroon);
     color: #FFFFFF;
-    box-shadow: 0 2px 6px rgba(82, 9, 11, 0.24);
+    box-shadow: 0 2px 8px rgba(82, 9, 11, 0.28);
   }
 
   .btn {
     border: 1px solid var(--rule-strong);
     background: var(--surface);
     color: var(--ink);
-    padding: 8px 13px;
+    padding: 8px 14px;
     border-radius: var(--radius-sm);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     white-space: nowrap;
+    box-shadow: var(--shadow-xs);
   }
 
   .btn:hover {
     background: var(--surface-tint);
-    border-color: color-mix(in srgb, var(--up-maroon) 45%, var(--rule-strong));
+    border-color: color-mix(in srgb, var(--up-maroon) 42%, var(--rule-strong));
   }
 
   .btn:active {
-    transform: scale(0.985);
+    transform: scale(0.98);
   }
 
   .btn.primary {
     background: var(--up-maroon);
     border-color: var(--up-maroon);
     color: #FFFFFF;
-    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(123, 17, 19, 0.22);
   }
 
   .btn.primary:hover {
     background: var(--up-maroon-mid);
     border-color: var(--up-maroon-mid);
+    box-shadow: 0 4px 12px rgba(123, 17, 19, 0.3);
   }
 
   .btn.gold {
     background: var(--up-gold);
     border-color: var(--up-gold-deep);
-    color: #1A1615;
-    font-weight: 600;
+    color: #1A1512;
+    font-weight: 700;
   }
 
   .btn.gold:hover {
-    filter: brightness(1.03);
+    filter: brightness(1.04);
   }
 
   .btn.danger {
     color: var(--danger);
-    border-color: color-mix(in srgb, var(--danger) 35%, var(--rule));
+    border-color: color-mix(in srgb, var(--danger) 32%, var(--rule));
   }
 
   .btn.danger:hover {
     background: var(--danger-soft);
+    border-color: color-mix(in srgb, var(--danger) 50%, var(--rule));
   }
 
   .btn.small {
-    padding: 6px 10px;
+    padding: 6px 11px;
     font-size: 12px;
-    border-radius: 7px;
+    border-radius: 8px;
   }
 
   /* Search & Course Shelf Bar */
@@ -315,38 +352,64 @@
 
   .search-icon {
     position: absolute;
-    left: 12px;
+    left: 13px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--ink-muted);
-    font-size: 14px;
+    font-size: 15px;
     pointer-events: none;
   }
 
   .search-input {
     width: 100%;
-    padding: 9px 14px 9px 35px;
-    border-radius: var(--radius-sm);
+    padding: 9.5px 14px 9.5px 38px;
+    border-radius: 10px;
     border: 1px solid var(--rule-strong);
-    background: var(--parchment-bg);
+    background: var(--surface);
     font-size: 13.5px;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    box-shadow: var(--shadow-xs);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
   }
 
   .search-input:focus {
     outline: none;
     background: var(--surface);
     border-color: var(--up-maroon);
-    box-shadow: 0 0 0 3px var(--up-ring);
+    box-shadow: 0 0 0 3.5px var(--up-ring);
   }
 
   .sort-select {
-    padding: 9px 12px;
-    border-radius: var(--radius-sm);
+    padding: 9.5px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    transition: border-color 0.15s ease;
+  }
+
+  .sort-select:hover {
+    border-color: color-mix(in srgb, var(--up-maroon) 40%, var(--rule-strong));
+  }
+
+  .shelf-sort-select {
+    padding: 4px 8px;
+    border-radius: 7px;
     border: 1px solid var(--rule-strong);
     background: var(--parchment-bg);
-    font-size: 13px;
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
     cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .shelf-sort-select:hover {
+    border-color: color-mix(in srgb, var(--up-maroon) 45%, var(--rule-strong));
+    background: var(--surface);
   }
 
   .shelf-pills {
@@ -360,22 +423,23 @@
 
   .shelf-pill {
     border: 1px solid var(--rule);
-    background: var(--parchment-bg);
+    background: var(--surface);
     color: var(--ink-secondary);
-    padding: 5px 12px;
+    padding: 5.5px 13px;
     border-radius: 999px;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     white-space: nowrap;
-    transition: all 0.15s ease;
+    transition: all 0.16s ease;
+    box-shadow: var(--shadow-xs);
   }
 
   .shelf-pill:hover {
-    border-color: var(--up-maroon);
+    border-color: color-mix(in srgb, var(--up-maroon) 50%, var(--rule));
     background: var(--surface-tint);
     color: var(--ink);
   }
@@ -384,27 +448,36 @@
     background: var(--up-maroon);
     border-color: var(--up-maroon);
     color: #FFFFFF;
-    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(123, 17, 19, 0.24);
   }
 
   .shelf-count {
     font-family: var(--font-mono);
     font-size: 10.5px;
-    opacity: 0.85;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(123, 17, 19, 0.08);
+    color: inherit;
+  }
+
+  .shelf-pill.active .shelf-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
   }
 
   /* Main Container */
   .page-shell {
-    max-width: 1280px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 22px 20px 84px;
+    padding: 26px 24px 92px;
   }
 
   /* Viewer Mode Layout */
   .viewer-layout {
     display: grid;
-    grid-template-columns: 270px minmax(0, 1fr);
-    gap: 24px;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 26px;
     align-items: start;
   }
 
@@ -413,64 +486,86 @@
     flex-direction: column;
     gap: 16px;
     position: sticky;
-    top: 138px;
+    top: 152px;
   }
 
   .library-card {
     background: var(--surface);
     border: 1px solid var(--rule);
-    border-radius: var(--radius-md);
-    padding: 16px;
+    border-radius: var(--radius-lg);
+    padding: 18px;
     box-shadow: var(--shadow-card);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .card-kicker {
     font-family: var(--font-mono);
     font-size: 10.5px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--up-maroon);
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--ok-soft);
+    color: var(--ok);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
   .scholar-title {
     font-family: var(--font-serif);
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
-    margin: 0 0 4px;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
   }
 
   .scholar-sub {
     font-size: 12.5px;
     color: var(--ink-muted);
-    line-height: 1.48;
+    line-height: 1.55;
   }
 
   .shelf-nav-list {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
   }
 
   .shelf-nav-btn {
     width: 100%;
     border: 0;
     background: transparent;
-    padding: 7px 10px;
-    border-radius: var(--radius-sm);
+    padding: 8px 11px;
+    border-radius: 10px;
     text-align: left;
     font-size: 13px;
+    font-weight: 500;
     color: var(--ink-secondary);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    transition: background-color 0.14s ease, color 0.14s ease;
+    transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
   }
 
   .shelf-nav-btn:hover {
@@ -481,62 +576,123 @@
   .shelf-nav-btn.active {
     background: var(--up-maroon-soft);
     color: var(--up-maroon);
-    font-weight: 600;
+    font-weight: 700;
   }
 
+  .shelf-nav-btn.active .shelf-count {
+    background: var(--up-maroon);
+    color: #FFFFFF;
+  }
+
+  /* Modernized Shelf Hero Banner */
   .shelf-banner {
+    position: relative;
+    overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--rule);
-    border-left: 4px solid var(--up-maroon);
-    border-radius: var(--radius-md);
-    padding: 16px 20px;
-    margin-bottom: 16px;
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 18px;
     box-shadow: var(--shadow-card);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 16px;
     flex-wrap: wrap;
+  }
+
+  .shelf-banner::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--up-maroon) 0%, var(--up-gold) 100%);
+  }
+
+  .shelf-banner::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 184, 28, 0.11) 0%, transparent 70%);
+    pointer-events: none;
   }
 
   .shelf-banner-title {
     margin: 0;
     font-family: var(--font-serif);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   .shelf-banner-desc {
-    margin: 4px 0 0;
-    font-size: 13px;
+    margin: 5px 0 0;
+    font-size: 13.5px;
     color: var(--ink-muted);
+    max-width: 68ch;
+  }
+
+  .result-pill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--up-maroon);
+    background: var(--up-maroon-soft);
+    border: 1px solid color-mix(in srgb, var(--up-maroon) 18%, transparent);
+    padding: 5px 12px;
+    border-radius: 999px;
+    position: relative;
+    z-index: 1;
   }
 
   /* Holdings Cards Grid */
   .holdings-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
   }
 
   .holding-card {
+    position: relative;
+    overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--rule);
-    border-radius: var(--radius-md);
-    padding: 16px;
+    border-radius: var(--radius-lg);
+    padding: 20px;
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
     cursor: pointer;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .holding-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--up-maroon), var(--up-gold));
+    opacity: 0;
+    transition: opacity 0.2s ease;
   }
 
   .holding-card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-float);
-    border-color: color-mix(in srgb, var(--up-maroon) 42%, var(--rule-strong));
+    border-color: color-mix(in srgb, var(--up-maroon) 38%, var(--rule-strong));
+  }
+
+  .holding-card:hover::before {
+    opacity: 1;
   }
 
   .holding-top {
@@ -550,18 +706,19 @@
   .course-badge {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--up-maroon);
     background: var(--up-maroon-soft);
-    padding: 3px 8px;
-    border-radius: 6px;
+    padding: 3.5px 9px;
+    border-radius: 7px;
+    letter-spacing: 0.02em;
   }
 
   .size-pill {
     font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 600;
-    padding: 3px 8px;
+    padding: 3px 9px;
     border-radius: 999px;
     background: var(--surface-tint);
     border: 1px solid var(--rule);
@@ -570,29 +727,32 @@
 
   .size-pill.large-external {
     background: var(--up-gold-soft);
-    border-color: color-mix(in srgb, var(--up-gold-deep) 45%, transparent);
+    border-color: color-mix(in srgb, var(--up-gold-deep) 40%, transparent);
     color: var(--warn);
   }
 
   .holding-title {
-    margin: 0;
+    margin: 2px 0 0;
     font-family: var(--font-serif);
-    font-size: 17.5px;
+    font-size: 19px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
   }
 
   .holding-author {
     font-size: 12.5px;
+    font-weight: 500;
     color: var(--ink-muted);
   }
 
   .holding-summary {
     margin: 0;
     font-size: 13px;
+    line-height: 1.55;
     color: var(--ink-secondary);
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -601,12 +761,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
+    margin-top: 2px;
   }
 
   .tag-chip {
     font-family: var(--font-mono);
     font-size: 10.5px;
-    padding: 2px 7px;
+    font-weight: 500;
+    padding: 2.5px 8px;
     border-radius: 999px;
     background: var(--surface-tint);
     border: 1px solid var(--rule);
@@ -615,7 +777,7 @@
 
   .holding-actions {
     margin-top: auto;
-    padding-top: 11px;
+    padding-top: 13px;
     border-top: 1px solid var(--rule);
     display: flex;
     align-items: center;
@@ -628,7 +790,7 @@
   .command-panel {
     display: none;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
   }
 
   body.command-active .viewer-layout {
@@ -640,37 +802,62 @@
   }
 
   .command-banner {
-    background: linear-gradient(135deg, var(--up-maroon-deep) 0%, var(--up-maroon) 100%);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--up-maroon-deep) 0%, var(--up-maroon) 68%, #6D1114 100%);
     color: #FFFFFF;
-    border-radius: var(--radius-lg);
-    padding: 20px 24px;
-    border: 1px solid var(--up-gold);
+    border-radius: var(--radius-xl);
+    padding: 24px 28px;
+    border: 1px solid rgba(255, 184, 28, 0.55);
     box-shadow: var(--shadow-float);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 18px;
     flex-wrap: wrap;
   }
 
+  .command-banner::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -80px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 184, 28, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
   .command-banner h2 {
-    margin: 4px 0 4px;
+    margin: 5px 0 6px;
     font-family: var(--font-serif);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   .command-banner p {
     margin: 0;
     font-size: 13px;
+    line-height: 1.55;
     color: rgba(255, 255, 255, 0.88);
     max-width: 720px;
+  }
+
+  .command-banner code {
+    background: rgba(0, 0, 0, 0.26);
+    padding: 1.5px 6px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--up-gold);
   }
 
   .command-grid {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
-    gap: 18px;
+    gap: 20px;
     align-items: start;
   }
 
@@ -686,30 +873,41 @@
 
   table.catalog-table th {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     color: var(--ink-muted);
     text-align: left;
-    padding: 10px 10px;
+    padding: 10px 12px;
     border-bottom: 1.5px solid var(--rule-strong);
   }
 
   table.catalog-table td {
-    padding: 11px 10px;
+    padding: 12px;
     border-bottom: 1px solid var(--rule);
-    vertical-align: top;
+    vertical-align: middle;
+  }
+
+  table.catalog-table tbody tr {
+    transition: background-color 0.14s ease;
+  }
+
+  table.catalog-table tbody tr:hover {
+    background: var(--parchment-bg);
   }
 
   /* Document Reader & Preview Drawer */
   .drawer-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(20, 14, 14, 0.56);
-    backdrop-filter: blur(4px);
+    background: rgba(15, 11, 11, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     z-index: 55;
     display: none;
     justify-content: flex-end;
+    animation: fadeIn 0.18s ease;
   }
 
   .drawer-backdrop.open {
@@ -718,7 +916,7 @@
 
   .reader-drawer {
     width: 100%;
-    max-width: 680px;
+    max-width: 720px;
     height: 100%;
     background: var(--surface);
     border-left: 3px solid var(--up-maroon);
@@ -726,70 +924,93 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    animation: slideLeft 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideLeft {
+    from { transform: translateX(24px); opacity: 0.7; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes popUp {
+    from { transform: translateY(10px) scale(0.985); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
   }
 
   .drawer-head {
-    padding: 16px 20px;
+    padding: 18px 22px;
     border-bottom: 1px solid var(--rule);
+    background: var(--surface);
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
   }
 
   .drawer-title {
-    margin: 5px 0 0;
+    margin: 7px 0 0;
     font-family: var(--font-serif);
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
   }
 
   .drawer-body {
-    padding: 20px;
+    padding: 22px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
     flex: 1;
   }
 
   .meta-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
     background: var(--parchment-bg);
     border: 1px solid var(--rule);
     border-radius: var(--radius-md);
-    padding: 12px 14px;
+    padding: 14px 16px;
   }
 
   .meta-label {
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink-muted);
+    margin-bottom: 2px;
   }
 
   .meta-val {
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     word-break: break-word;
   }
 
   .reader-box {
-    border: 1px solid var(--rule);
+    border: 1px solid var(--rule-strong);
     border-radius: var(--radius-md);
     background: var(--parchment-bg);
     overflow: hidden;
+    box-shadow: var(--shadow-xs);
   }
 
   .reader-box-bar {
-    padding: 8px 12px;
+    padding: 9px 14px;
     background: var(--surface-tint);
     border-bottom: 1px solid var(--rule);
     font-family: var(--font-mono);
     font-size: 11px;
+    font-weight: 600;
     color: var(--ink-muted);
     display: flex;
     align-items: center;
@@ -799,7 +1020,7 @@
 
   .reader-iframe {
     width: 100%;
-    height: 440px;
+    height: 460px;
     border: 0;
     background: #FFFFFF;
     display: block;
@@ -807,25 +1028,26 @@
 
   .reader-pre {
     margin: 0;
-    padding: 14px;
+    padding: 16px;
     font-family: var(--font-mono);
-    font-size: 12px;
-    line-height: 1.55;
+    font-size: 12.5px;
+    line-height: 1.6;
     white-space: pre-wrap;
     word-break: break-word;
-    max-height: 360px;
+    max-height: 380px;
     overflow: auto;
   }
 
   .reader-placeholder {
-    padding: 24px 18px;
+    padding: 28px 20px;
     text-align: center;
     color: var(--ink-secondary);
     font-size: 13px;
+    line-height: 1.6;
   }
 
   .drawer-foot {
-    padding: 13px 20px;
+    padding: 14px 22px;
     border-top: 1px solid var(--rule);
     background: var(--surface-tint);
     display: flex;
@@ -839,14 +1061,16 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(20, 14, 14, 0.62);
-    backdrop-filter: blur(4px);
+    background: rgba(15, 11, 11, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     z-index: 65;
     display: none;
     align-items: center;
     justify-content: center;
     padding: 16px;
     overflow-y: auto;
+    animation: fadeIn 0.16s ease;
   }
 
   .modal-backdrop.open {
@@ -855,19 +1079,20 @@
 
   .modal-card {
     width: 100%;
-    max-width: 580px;
+    max-width: 590px;
     max-height: 90vh;
     background: var(--surface);
     border: 1px solid var(--rule-strong);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-modal);
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    animation: popUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .modal-head {
-    padding: 15px 20px;
+    padding: 17px 22px;
     border-bottom: 1px solid var(--rule);
     display: flex;
     align-items: center;
@@ -878,20 +1103,21 @@
   .modal-title {
     margin: 0;
     font-family: var(--font-serif);
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   .modal-body {
-    padding: 20px;
+    padding: 22px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 14px;
   }
 
   .modal-foot {
-    padding: 13px 20px;
+    padding: 14px 22px;
     border-top: 1px solid var(--rule);
     background: var(--surface-tint);
     display: flex;
@@ -903,16 +1129,16 @@
   .form-field {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 6px;
   }
 
   .form-field label {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     color: var(--ink-muted);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .form-field input[type="text"],
@@ -922,15 +1148,25 @@
   .form-field select,
   .form-field textarea {
     width: 100%;
-    padding: 9px 12px;
-    border-radius: var(--radius-sm);
+    padding: 9.5px 12px;
+    border-radius: 10px;
     border: 1px solid var(--rule-strong);
     background: var(--parchment-bg);
     font-size: 13.5px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    background: var(--surface);
+    border-color: var(--up-maroon);
+    box-shadow: 0 0 0 3.5px var(--up-ring);
   }
 
   .form-field textarea {
-    min-height: 78px;
+    min-height: 82px;
     resize: vertical;
   }
 
@@ -944,8 +1180,8 @@
     background: var(--warn-soft);
     border: 1px solid color-mix(in srgb, var(--up-gold-deep) 40%, transparent);
     color: var(--warn);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
+    border-radius: 10px;
+    padding: 10px 13px;
     font-size: 12.5px;
   }
 
@@ -953,29 +1189,30 @@
     background: var(--danger-soft);
     border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
     color: var(--danger);
-    border-radius: var(--radius-sm);
-    padding: 11px 12px;
+    border-radius: 10px;
+    padding: 12px 14px;
     font-size: 12.5px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
   }
 
+  /* Floating Pill Toast */
   .toast {
     position: fixed;
-    bottom: 22px;
+    bottom: 24px;
     left: 50%;
-    transform: translateX(-50%) translateY(16px);
+    transform: translateX(-50%) translateY(18px);
     background: var(--up-maroon-deep);
     color: #FFFFFF;
-    border: 1px solid var(--up-gold);
-    padding: 10px 18px;
-    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 184, 28, 0.7);
+    padding: 10px 20px;
+    border-radius: 999px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.2s ease;
+    transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
     z-index: 95;
     max-width: 92vw;
     text-align: center;
@@ -996,18 +1233,18 @@
     .sidebar-rail {
       position: static;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     }
   }
 
   @media (max-width: 600px) {
     .topbar-inner,
     .page-shell {
-      padding: 12px 14px;
+      padding: 13px 15px;
     }
 
     .brand-title {
-      font-size: 18px;
+      font-size: 18.5px;
     }
 
     .form-row-2,
@@ -1021,7 +1258,7 @@
   }
 </style>
 </head>
-<body class="">
+<body>
 
 <header class="up-topbar">
   <div class="up-accent-strip" aria-hidden="true"></div>
@@ -1064,7 +1301,7 @@
           <option value="size">Sort: File Size</option>
         </select>
       </div>
-      <div id="shelfPills" class="shelf-pills" role="tablist" aria-label="Course shelves"><button type="button" class="shelf-pill active" role="tab" aria-selected="true"><span>All Holdings</span><span class="shelf-count">1</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Biochemistry</span><span class="shelf-count">1</span></button></div>
+      <div id="shelfPills" class="shelf-pills" role="tablist" aria-label="Course shelves"></div>
     </div>
   </div>
 </header>
@@ -1076,7 +1313,7 @@
       <div class="library-card">
         <div class="card-kicker">
           <span>UP Tacloban Archive</span>
-          <span>PUBLIC VIEW</span>
+          <span class="status-badge"><span class="status-dot"></span>PUBLIC</span>
         </div>
         <h2 class="scholar-title">Kurt Clyde L. Diana</h2>
         <div class="scholar-sub">
@@ -1088,9 +1325,18 @@
       <div class="library-card">
         <div class="card-kicker">
           <span>Course Shelves</span>
-          <span id="sidebarTotalCount">1</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <select id="viewerShelfSortSelect" class="shelf-sort-select" aria-label="Sort course shelves" title="Sort course shelves">
+              <option value="custom" selected="selected">Order: Custom</option>
+              <option value="alpha-asc">Label: A–Z</option>
+              <option value="alpha-desc">Label: Z–A</option>
+              <option value="code-asc">Code: A–Z</option>
+              <option value="count-desc">Most Holdings</option>
+            </select>
+            <span id="sidebarTotalCount">1</span>
+          </div>
         </div>
-        <div id="shelfSidebarList" class="shelf-nav-list"><button type="button" class="shelf-nav-btn active"><span>All Holdings</span><span class="shelf-count">1</span></button><button type="button" class="shelf-nav-btn"><span>Biochemistry</span><span class="shelf-count">1</span></button></div>
+        <div id="shelfSidebarList" class="shelf-nav-list"></div>
       </div>
 
       <div class="library-card">
@@ -1109,26 +1355,10 @@
           <h2 id="viewerShelfHeading" class="shelf-banner-title">All Holdings</h2>
           <p id="viewerShelfSub" class="shelf-banner-desc">Complete UP Tacloban BS Biology &amp; Environmental Science reading list, lab manuals, and textbook links.</p>
         </div>
-        <div id="viewerResultSummary" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);">1 holding</div>
+        <div id="viewerResultSummary" class="result-pill">1 holding</div>
       </div>
 
-      <div id="holdingsGrid" class="holdings-grid"><article class="holding-card" tabindex="0" role="button" aria-label="Inspect Biochemistry (8th Edition)">
-        <div class="holding-top">
-          <span class="course-badge">CHEM 40 · Biochemistry</span>
-          <span class="size-pill ">Course File</span>
-        </div>
-        <h3 class="holding-title">Biochemistry (8th Edition)</h3>
-        <div class="holding-author">Mary K. Campbell, Shawn O. Farrell</div>
-        <p class="holding-summary">Eighth Edition of Biochemistry by Mary K. Campbell and Shawn O. Farrell. Core textbook reference covering biomolecular structures, enzyme kinetics, metabolic pathways, and biochemical laboratory concepts.</p>
-        <div class="tag-row"><span class="tag-chip">#textbook</span><span class="tag-chip">#8th-edition</span><span class="tag-chip">#biochemistry</span><span class="tag-chip">#reference</span></div>
-        <div class="holding-actions">
-          <button class="btn primary small js-open-reader" type="button">📖 Preview &amp; Details</button>
-          <div style="display:flex;gap:6px;">
-            <a class="btn small" href="https://drive.google.com/uc?export=download&amp;id=1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">↗ External</a>
-            <button class="btn small js-quick-dl" type="button">⬇ Download</button>
-          </div>
-        </div>
-      </article></div>
+      <div id="holdingsGrid" class="holdings-grid"></div>
     </main>
   </div>
 
@@ -1136,7 +1366,7 @@
   <section id="commandWorkspace" class="command-panel" aria-label="Control Command Workspace">
     <div class="command-banner">
       <div>
-        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:var(--up-gold);font-weight:700;">
+        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--up-gold);font-weight:700;">
           Owner Control Command · Kurt Clyde L. Diana
         </div>
         <h2>Catalog Management &amp; GitHub Pages Publisher</h2>
@@ -1144,7 +1374,7 @@
           <strong>Static Hosting Notice:</strong> Edits made here save to your browser preview/storage (<code>localStorage</code>). To update the live website for everyone who visits <code>https://clvd3.github.io/Kurt-s-Digital-Archive/</code>, export a clean <strong>Public Viewer HTML (<code>index.html</code>)</strong> and commit it to GitHub.
         </p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;">
         <button id="openAddHoldingBtn" class="btn gold small" type="button">+ Add Catalog Item</button>
         <button id="exportPublicIndexBtn" class="btn small" type="button">⬇ Export Public index.html</button>
         <button id="lockCommandBtn" class="btn small" type="button">🔒 Exit Command</button>
@@ -1166,23 +1396,7 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="commandTableBody"><tr>
-        <td>
-          <div style="font-weight:600;">Biochemistry (8th Edition)</div>
-          <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:2px;">
-            CHEM 40 · Biochemistry
-          </div>
-        </td>
-        <td>
-          <span class="size-pill ">Notes / Link</span>
-        </td>
-        <td>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn small js-edit-row" type="button">Edit</button>
-            <button class="btn small danger js-del-row" type="button">Remove</button>
-          </div>
-        </td>
-      </tr></tbody>
+            <tbody id="commandTableBody"></tbody>
           </table>
         </div>
       </div>
@@ -1197,13 +1411,13 @@
           </p>
           <div class="form-field">
             <label for="driveHelperInput">Google Drive Share URL</label>
-            <input id="driveHelperInput" type="url" placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing" value="https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/view?usp=drive_link">
+            <input id="driveHelperInput" type="url" placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing">
           </div>
-          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
             <button id="convertDriveBtn" class="btn primary small" type="button">Convert to /preview Link</button>
             <button id="copyDrivePreviewBtn" class="btn small" type="button">Copy Link</button>
           </div>
-          <div id="driveHelperOutput" class="scholar-sub" style="margin-top:10px;font-family:var(--font-mono);font-size:11.5px;word-break:break-all;">https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/preview</div>
+          <div id="driveHelperOutput" class="scholar-sub" style="margin-top:10px;font-family:var(--font-mono);font-size:11.5px;word-break:break-all;"></div>
         </div>
 
         <div class="library-card">
@@ -1249,17 +1463,20 @@
             <input id="newShelfDescInput" type="text" placeholder="Short summary of course readings, syllabi, or lab guides">
           </div>
 
-          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;">
             <button id="addShelfBtn" class="btn primary small" type="button">+ Add Shelf</button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <select id="commandShelfSortSelect" class="sort-select" style="padding:6px 10px;font-size:12px;border-radius:8px;" aria-label="Permanent shelf sort order">
+                <option value="alpha-asc">Sort: Label (A–Z)</option>
+                <option value="alpha-desc">Sort: Label (Z–A)</option>
+                <option value="code-asc">Sort: Course Code (A–Z)</option>
+                <option value="count-desc">Sort: Most Holdings</option>
+              </select>
+              <button id="applyShelfSortBtn" class="btn small" type="button" title="Permanently reorder shelves">Apply Order</button>
+            </div>
           </div>
 
-          <div id="commandShelfList" class="shelf-nav-list" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);gap:6px;"><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
-        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">All Holdings</div>
-        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">ALL · 1 holding</div>
-      </div><span class="size-pill">Permanent</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
-        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Biochemistry</div>
-        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">BIOCHEMISTRY · 1 holding</div>
-      </div><button type="button" class="btn small danger">Remove</button></div></div>
+          <div id="commandShelfList" class="shelf-nav-list" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
     </div>
@@ -1271,49 +1488,17 @@
   <aside class="reader-drawer" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <div class="drawer-head">
       <div>
-        <span id="readerCourseBadge" class="course-badge">BIOCHEMISTRY · Biochemistry</span>
-        <h2 id="readerTitle" class="drawer-title">Biochemistry (8th Edition)</h2>
+        <span id="readerCourseBadge" class="course-badge">COURSE · SHELF</span>
+        <h2 id="readerTitle" class="drawer-title">Holding Title</h2>
       </div>
       <button id="closeReaderBtn" class="btn small" type="button">✕ Close</button>
     </div>
 
-    <div id="readerBody" class="drawer-body">
-      <div class="meta-grid">
-        <div>
-          <div class="meta-label">Author / Source</div>
-          <div class="meta-val">UP Tacloban Reference</div>
-        </div>
-        <div>
-          <div class="meta-label">Size / Hosting</div>
-          <div class="meta-val">—</div>
-        </div>
-        <div>
-          <div class="meta-label">Course Shelf</div>
-          <div class="meta-val">Biochemistry</div>
-        </div>
-        <div>
-          <div class="meta-label">Reference File</div>
-          <div class="meta-val" style="font-family:var(--font-mono);font-size:12px;">External / Notes</div>
-        </div>
-      </div>
-
-      <div class="reader-box">
-        <div class="reader-box-bar">
-          <span>EXTERNAL / DRIVE PREVIEW</span>
-          <span>External Link</span>
-        </div>
-        <iframe class="reader-iframe" src="Biology%20Digital%20Academic%20Library_files/preview_K44i.htm" title="Biochemistry (8th Edition)" allow="autoplay"></iframe>
-      </div>
-
-      <div>
-        <div class="meta-label" style="margin-bottom:6px;">Index Tags</div>
-        <span class="scholar-sub">No tags listed.</span>
-      </div>
-    </div>
+    <div id="readerBody" class="drawer-body"></div>
 
     <div class="drawer-foot">
       <div id="readerLeftActions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
-      <div id="readerRightActions" style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn small" href="https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/preview" target="_blank" rel="noopener noreferrer">↗ Open in New Tab</a><button type="button" class="btn primary small">⬇ Download</button></div>
+      <div id="readerRightActions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
     </div>
   </aside>
 </div>
@@ -1322,30 +1507,30 @@
 <div id="itemModalBackdrop" class="modal-backdrop" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
     <div class="modal-head">
-      <h3 id="itemModalTitle" class="modal-title">Edit Catalog Holding</h3>
+      <h3 id="itemModalTitle" class="modal-title">Add Catalog Holding</h3>
       <button class="btn small" type="button" data-close-modal="itemModalBackdrop">✕</button>
     </div>
     <div class="modal-body">
       <div class="form-field">
         <label for="itemTitleInput">Title</label>
-        <input id="itemTitleInput" type="text" placeholder="e.g., Principles of Marine Ecology &amp; Coastal Survey" value="Biochemistry (8th Edition)">
+        <input id="itemTitleInput" type="text" placeholder="e.g., Principles of Marine Ecology &amp; Coastal Survey">
       </div>
 
       <div class="form-row-2">
         <div class="form-field">
           <label for="itemShelfSelect">Course Shelf</label>
-          <select id="itemShelfSelect"><option value="biochemistry" selected="selected">Biochemistry</option></select>
+          <select id="itemShelfSelect"></select>
         </div>
         <div class="form-field">
           <label for="itemCourseCodeInput">Course Code</label>
-          <input id="itemCourseCodeInput" type="text" placeholder="e.g., BIO 166" value="CHEM 40">
+          <input id="itemCourseCodeInput" type="text" placeholder="e.g., BIO 166">
         </div>
       </div>
 
       <div class="form-row-2">
         <div class="form-field">
           <label for="itemAuthorInput">Author / Source</label>
-          <input id="itemAuthorInput" type="text" placeholder="e.g., Levinton / UP Tacloban Notes" value="Mary K. Campbell, Shawn O. Farrell">
+          <input id="itemAuthorInput" type="text" placeholder="e.g., Levinton / UP Tacloban Notes">
         </div>
         <div class="form-field">
           <label for="itemSizeLabelInput">File Size Label</label>
@@ -1355,12 +1540,12 @@
 
       <div class="form-field">
         <label for="itemExternalUrlInput">External / Google Drive View or Preview URL</label>
-        <input id="itemExternalUrlInput" type="url" placeholder="https://drive.google.com/file/d/.../preview" value="https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/preview">
+        <input id="itemExternalUrlInput" type="url" placeholder="https://drive.google.com/file/d/.../preview">
       </div>
 
       <div class="form-field">
         <label for="itemDownloadUrlInput">Direct Download URL (optional if same as view link)</label>
-        <input id="itemDownloadUrlInput" type="url" placeholder="https://... (optional)" value="https://drive.google.com/uc?export=download&amp;id=1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3">
+        <input id="itemDownloadUrlInput" type="url" placeholder="https://... (optional)">
       </div>
 
       <div class="form-field">
@@ -1371,12 +1556,12 @@
 
       <div class="form-field">
         <label for="itemTagsInput">Tags (comma-separated)</label>
-        <input id="itemTagsInput" type="text" placeholder="e.g., textbook, 500mb+, seagrass, field-guide" value="textbook, 8th-edition, biochemistry, reference, campbell-farrell">
+        <input id="itemTagsInput" type="text" placeholder="e.g., textbook, 500mb+, seagrass, field-guide">
       </div>
 
       <div class="form-field">
         <label for="itemSummaryInput">Course Notes / Abstract</label>
-        <textarea id="itemSummaryInput" placeholder="Describe chapters, lab relevance, or how viewers should open/download this file...">Eighth Edition of Biochemistry by Mary K. Campbell and Shawn O. Farrell. Core textbook reference covering biomolecular structures, enzyme kinetics, metabolic pathways, and biochemical laboratory concepts.</textarea>
+        <textarea id="itemSummaryInput" placeholder="Describe chapters, lab relevance, or how viewers should open/download this file..."></textarea>
       </div>
 
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
@@ -1431,11 +1616,11 @@
 <div id="confirmBackdrop" class="modal-backdrop" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" style="max-width:420px;">
     <div class="modal-head">
-      <h3 id="confirmTitle" class="modal-title">Remove Course Shelf</h3>
+      <h3 id="confirmTitle" class="modal-title">Confirm Action</h3>
       <button class="btn small" type="button" data-close-modal="confirmBackdrop">✕</button>
     </div>
     <div class="modal-body">
-      <p id="confirmMessage" class="scholar-sub" style="margin:0;">Remove shelf "dd"? Any holdings assigned to this shelf will be moved to "Biochemistry".</p>
+      <p id="confirmMessage" class="scholar-sub" style="margin:0;"></p>
     </div>
     <div class="modal-foot">
       <button class="btn small" type="button" data-close-modal="confirmBackdrop">Cancel</button>
@@ -1444,12 +1629,13 @@
   </div>
 </div>
 
-<div id="toast" class="toast" role="status" aria-live="polite">Updated catalog item.</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- Embedded Catalog State -->
 <script id="library-catalog-data" type="application/json">
 {
   "defaultCommandUnlocked": false,
+  "shelfSortMode": "custom",
   "auth": {
     "salt": "5cadefdaff4c545a7855e7b565ee4fc3",
     "hash": "b8bb311b549ed346dfe256314d3b4d73647becc5772d61720f087af30caf4dd2"
@@ -1788,6 +1974,7 @@
     if (embedded.defaultCommandUnlocked === true && hasEmbeddedHoldings) {
       return {
         auth: embedded.auth || { salt: "", hash: "" },
+        shelfSortMode: embedded.shelfSortMode || "custom",
         shelves: normalizeShelves(embedded.shelves),
         holdings: embedded.holdings
       };
@@ -1803,6 +1990,7 @@
             : (hasEmbeddedShelves ? embedded.shelves : cloneDefaultShelves());
           return {
             auth: parsed.auth || embedded.auth || { salt: "", hash: "" },
+            shelfSortMode: parsed.shelfSortMode || embedded.shelfSortMode || "custom",
             shelves: normalizeShelves(shelvesSource),
             holdings: parsed.holdings
           };
@@ -1814,6 +2002,7 @@
 
     return {
       auth: embedded.auth || { salt: "", hash: "" },
+      shelfSortMode: embedded.shelfSortMode || "custom",
       shelves: normalizeShelves(hasEmbeddedShelves ? embedded.shelves : cloneDefaultShelves()),
       holdings: hasEmbeddedHoldings ? embedded.holdings : createStarterHoldings()
     };
@@ -1822,6 +2011,7 @@
   let state = loadInitialState();
   let isCommandAuthenticated = false;
   let activeShelf = "all";
+  let shelfSortMode = state.shelfSortMode || "custom";
   let sortMode = "featured";
   let searchTerm = "";
   let editingItemId = null;
@@ -1840,8 +2030,10 @@
   function persistLocalState() {
     state.shelves = normalizeShelves(state.shelves);
     state.holdings = normalizeHoldingsList(state.holdings);
+    state.shelfSortMode = shelfSortMode;
     const snapshot = {
       defaultCommandUnlocked: false,
+      shelfSortMode,
       auth: state.auth,
       shelves: state.shelves,
       holdings: state.holdings
@@ -1851,6 +2043,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         auth: state.auth,
+        shelfSortMode,
         shelves: state.shelves,
         holdings: state.holdings
       }));
@@ -2200,11 +2393,46 @@
     return state.holdings.filter((h) => h.shelf === shelfId).length;
   }
 
+  function sortShelfList(shelvesList, mode) {
+    const allShelf = shelvesList.find((s) => s.id === "all") || DEFAULT_COURSE_SHELVES[0];
+    const courseShelves = shelvesList.filter((s) => s.id !== "all");
+    if (!mode || mode === "custom") {
+      return [allShelf, ...courseShelves];
+    }
+
+    const sorted = [...courseShelves].sort((a, b) => {
+      if (mode === "alpha-asc") {
+        return (a.label || "").localeCompare(b.label || "", undefined, { numeric: true, sensitivity: "base" });
+      }
+      if (mode === "alpha-desc") {
+        return (b.label || "").localeCompare(a.label || "", undefined, { numeric: true, sensitivity: "base" });
+      }
+      if (mode === "code-asc") {
+        const cmp = (a.code || "").localeCompare(b.code || "", undefined, { numeric: true, sensitivity: "base" });
+        return cmp !== 0 ? cmp : (a.label || "").localeCompare(b.label || "", undefined, { numeric: true, sensitivity: "base" });
+      }
+      if (mode === "count-desc") {
+        const diff = getShelfCount(b.id) - getShelfCount(a.id);
+        return diff !== 0 ? diff : (a.label || "").localeCompare(b.label || "", undefined, { numeric: true, sensitivity: "base" });
+      }
+      return 0;
+    });
+
+    return [allShelf, ...sorted];
+  }
+
   function renderShelves() {
-    const shelves = Array.isArray(state.shelves) && state.shelves.length ? state.shelves : DEFAULT_COURSE_SHELVES;
-    if (!shelves.some((s) => s.id === activeShelf)) {
+    const rawShelves = Array.isArray(state.shelves) && state.shelves.length ? state.shelves : DEFAULT_COURSE_SHELVES;
+    if (!rawShelves.some((s) => s.id === activeShelf)) {
       activeShelf = "all";
     }
+
+    const shelfSortEl = $("viewerShelfSortSelect");
+    if (shelfSortEl) {
+      shelfSortEl.value = shelfSortMode;
+    }
+
+    const shelves = sortShelfList(rawShelves, shelfSortMode);
 
     const pillsEl = $("shelfPills");
     const sideEl = $("shelfSidebarList");
@@ -2293,19 +2521,49 @@
     showToast(`Added shelf "${label}".`);
   });
 
+  $("applyShelfSortBtn").addEventListener("click", () => {
+    if (!isCommandAuthenticated) {
+      showToast("Unlock Control Command first.");
+      return;
+    }
+    const mode = $("commandShelfSortSelect").value || "alpha-asc";
+    state.shelves = sortShelfList(state.shelves, mode);
+    shelfSortMode = "custom";
+    persistLocalState();
+    renderAll();
+    showToast("Applied permanent course shelf order.");
+  });
+
+  function moveCourseShelf(shelfId, direction) {
+    if (!isCommandAuthenticated || shelfId === "all") return;
+    const allShelf = state.shelves.find((s) => s.id === "all") || DEFAULT_COURSE_SHELVES[0];
+    const courseShelves = state.shelves.filter((s) => s.id !== "all");
+    const idx = courseShelves.findIndex((s) => s.id === shelfId);
+    const targetIdx = idx + direction;
+    if (idx < 0 || targetIdx < 0 || targetIdx >= courseShelves.length) return;
+
+    const [moved] = courseShelves.splice(idx, 1);
+    courseShelves.splice(targetIdx, 0, moved);
+    state.shelves = [allShelf, ...courseShelves];
+    shelfSortMode = "custom";
+    persistLocalState();
+    renderAll();
+  }
+
   function renderCommandShelves() {
     const listEl = $("commandShelfList");
     const countEl = $("commandShelfCount");
     if (!listEl || !countEl) return;
 
     const shelves = Array.isArray(state.shelves) ? state.shelves : [];
+    const courseShelves = shelves.filter((s) => s.id !== "all");
     countEl.textContent = `${shelves.length} ${shelves.length === 1 ? "shelf" : "shelves"}`;
     listEl.innerHTML = "";
 
     shelves.forEach((shelf) => {
       const count = getShelfCount(shelf.id);
       const row = document.createElement("div");
-      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;background:var(--parchment-bg);border:1px solid var(--rule);";
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:var(--parchment-bg);border:1px solid var(--rule);";
 
       const info = document.createElement("div");
       info.style.minWidth = "0";
@@ -2318,9 +2576,33 @@
       if (shelf.id === "all") {
         const lockBadge = document.createElement("span");
         lockBadge.className = "size-pill";
-        lockBadge.textContent = "Permanent";
+        lockBadge.textContent = "Pinned First";
         row.appendChild(lockBadge);
       } else {
+        const courseIdx = courseShelves.findIndex((s) => s.id === shelf.id);
+        const actionsWrap = document.createElement("div");
+        actionsWrap.style.cssText = "display:flex;align-items:center;gap:4px;flex-shrink:0;";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "btn small";
+        upBtn.style.padding = "5px 8px";
+        upBtn.textContent = "↑";
+        upBtn.title = "Move shelf up";
+        upBtn.disabled = courseIdx <= 0;
+        if (upBtn.disabled) upBtn.style.opacity = "0.45";
+        upBtn.addEventListener("click", () => moveCourseShelf(shelf.id, -1));
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "btn small";
+        downBtn.style.padding = "5px 8px";
+        downBtn.textContent = "↓";
+        downBtn.title = "Move shelf down";
+        downBtn.disabled = courseIdx === -1 || courseIdx >= courseShelves.length - 1;
+        if (downBtn.disabled) downBtn.style.opacity = "0.45";
+        downBtn.addEventListener("click", () => moveCourseShelf(shelf.id, 1));
+
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "btn small danger";
@@ -2348,7 +2630,11 @@
             }
           );
         });
-        row.appendChild(delBtn);
+
+        actionsWrap.appendChild(upBtn);
+        actionsWrap.appendChild(downBtn);
+        actionsWrap.appendChild(delBtn);
+        row.appendChild(actionsWrap);
       }
 
       listEl.appendChild(row);
@@ -2418,8 +2704,8 @@
 
     if (!items.length) {
       grid.innerHTML = `
-        <div class="library-card" style="grid-column:1/-1;text-align:center;padding:42px 20px;">
-          <h3 style="margin:0 0 6px;font-family:var(--font-serif);">No holdings match this filter</h3>
+        <div class="library-card" style="grid-column:1/-1;text-align:center;padding:48px 24px;">
+          <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:20px;">No holdings match this filter</h3>
           <p class="scholar-sub" style="margin:0;">Try clearing your search or selecting another UP Tacloban course shelf.</p>
         </div>
       `;
@@ -2936,6 +3222,7 @@
       persistLocalState();
       const publicPayload = {
         defaultCommandUnlocked: false,
+        shelfSortMode,
         auth: state.auth,
         shelves: state.shelves,
         holdings: state.holdings
@@ -3040,6 +3327,12 @@
     renderViewerGrid();
   });
 
+  $("viewerShelfSortSelect").addEventListener("change", (e) => {
+    shelfSortMode = e.target.value || "custom";
+    persistLocalState();
+    renderShelves();
+  });
+
   function renderAll() {
     renderShelves();
     renderViewerGrid();
@@ -3054,4 +3347,5 @@
 })();
 </script>
 
-</body></html>
+</body>
+</html>
