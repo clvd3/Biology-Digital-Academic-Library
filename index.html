@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurt Clyde L. Diana — UP Tacloban Digital Academic Library</title>
+<style>
+  :root {
+    --up-maroon: #7B1113;
+    --up-maroon-deep: #52090B;
+    --up-maroon-mid: #96181B;
+    --up-gold: #FFB81C;
+    --up-gold-deep: #C98A00;
+    --up-gold-soft: rgba(255, 184, 28, 0.16);
+    --up-maroon-soft: rgba(123, 17, 19, 0.08);
+    --up-maroon-soft-2: rgba(123, 17, 19, 0.14);
+    --up-ring: rgba(123, 17, 19, 0.24);
+
+    --parchment-bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-tint: #F4EFE6;
+    --surface-tint-2: #EAE2D3;
+    --ink: #1A1615;
+    --ink-secondary: #433B39;
+    --ink-muted: #6E6360;
+    --rule: #E3DACB;
+    --rule-strong: #CFC3AF;
+
+    --ok: #166534;
+    --ok-soft: rgba(22, 101, 52, 0.11);
+    --warn: #8A5300;
+    --warn-soft: rgba(201, 138, 0, 0.14);
+    --danger: #B42318;
+    --danger-soft: rgba(180, 35, 24, 0.1);
+
+    --font-serif: "Newsreader", "Georgia", "Times New Roman", serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --shadow-card: 0 1px 2px rgba(26, 22, 21, 0.04), 0 6px 18px rgba(26, 22, 21, 0.04);
+    --shadow-float: 0 14px 34px rgba(82, 9, 11, 0.12);
+    --shadow-modal: 0 26px 68px rgba(26, 22, 21, 0.3);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+  }
+
+  body.dark-reading {
+    --parchment-bg: #120E0E;
+    --surface: #1B1515;
+    --surface-tint: #241C1C;
+    --surface-tint-2: #2E2424;
+    --ink: #F7F2EE;
+    --ink-secondary: #D9CCC8;
+    --ink-muted: #A49490;
+    --rule: #342828;
+    --rule-strong: #4A3838;
+
+    --up-maroon: #C93236;
+    --up-maroon-deep: #7B1113;
+    --up-maroon-mid: #E0484C;
+    --up-gold: #FFC745;
+    --up-gold-deep: #E5A91C;
+    --up-gold-soft: rgba(255, 199, 69, 0.15);
+    --up-maroon-soft: rgba(201, 50, 54, 0.16);
+    --up-maroon-soft-2: rgba(201, 50, 54, 0.24);
+    --up-ring: rgba(255, 199, 69, 0.25);
+
+    --ok: #4ADE80;
+    --ok-soft: rgba(74, 222, 128, 0.14);
+    --warn: #FCD34D;
+    --warn-soft: rgba(252, 211, 77, 0.14);
+    --danger: #F87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32);
+    --shadow-float: 0 14px 34px rgba(0, 0, 0, 0.5);
+    --shadow-modal: 0 26px 68px rgba(0, 0, 0, 0.72);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--parchment-bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--up-maroon);
+    outline-offset: 2px;
+  }
+
+  /* UP Maroon + Gold Academic Top Bar */
+  .up-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    background: var(--surface);
+    border-bottom: 3px solid var(--up-gold);
+    box-shadow: var(--shadow-card);
+  }
+
+  .up-accent-strip {
+    height: 4px;
+    background: linear-gradient(90deg, var(--up-maroon-deep) 0%, var(--up-maroon) 68%, var(--up-gold) 100%);
+  }
+
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 13px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .masthead-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+  }
+
+  .oblation-crest {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(155deg, var(--up-maroon-deep) 0%, var(--up-maroon) 100%);
+    border: 1.5px solid var(--up-gold);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(82, 9, 11, 0.22);
+  }
+
+  .brand-copy {
+    min-width: 0;
+  }
+
+  .brand-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--up-maroon);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-title {
+    margin: 1px 0 0;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  /* Mode Switcher & Controls */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+
+  .mode-switcher {
+    display: inline-flex;
+    background: var(--surface-tint);
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .mode-tab {
+    border: 0;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--ink-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .mode-tab.active {
+    background: var(--up-maroon);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(82, 9, 11, 0.24);
+  }
+
+  .btn {
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    background: var(--surface-tint);
+    border-color: color-mix(in srgb, var(--up-maroon) 45%, var(--rule-strong));
+  }
+
+  .btn:active {
+    transform: scale(0.985);
+  }
+
+  .btn.primary {
+    background: var(--up-maroon);
+    border-color: var(--up-maroon);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .btn.primary:hover {
+    background: var(--up-maroon-mid);
+    border-color: var(--up-maroon-mid);
+  }
+
+  .btn.gold {
+    background: var(--up-gold);
+    border-color: var(--up-gold-deep);
+    color: #1A1615;
+    font-weight: 600;
+  }
+
+  .btn.gold:hover {
+    filter: brightness(1.03);
+  }
+
+  .btn.danger {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 35%, var(--rule));
+  }
+
+  .btn.danger:hover {
+    background: var(--danger-soft);
+  }
+
+  .btn.small {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
+
+  /* Search & Course Shelf Bar */
+  .catalog-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 9px 14px 9px 35px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rule-strong);
+    background: var(--parchment-bg);
+    font-size: 13.5px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    background: var(--surface);
+    border-color: var(--up-maroon);
+    box-shadow: 0 0 0 3px var(--up-ring);
+  }
+
+  .sort-select {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rule-strong);
+    background: var(--parchment-bg);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .shelf-pills {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+
+  .shelf-pill {
+    border: 1px solid var(--rule);
+    background: var(--parchment-bg);
+    color: var(--ink-secondary);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .shelf-pill:hover {
+    border-color: var(--up-maroon);
+    background: var(--surface-tint);
+    color: var(--ink);
+  }
+
+  .shelf-pill.active {
+    background: var(--up-maroon);
+    border-color: var(--up-maroon);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .shelf-count {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    opacity: 0.85;
+  }
+
+  /* Main Container */
+  .page-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px 20px 84px;
+  }
+
+  /* Viewer Mode Layout */
+  .viewer-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .sidebar-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 138px;
+  }
+
+  .library-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--up-maroon);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .scholar-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .scholar-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.48;
+  }
+
+  .shelf-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .shelf-nav-btn {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .shelf-nav-btn:hover {
+    background: var(--surface-tint);
+    color: var(--ink);
+  }
+
+  .shelf-nav-btn.active {
+    background: var(--up-maroon-soft);
+    color: var(--up-maroon);
+    font-weight: 600;
+  }
+
+  .shelf-banner {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--up-maroon);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .shelf-banner-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .shelf-banner-desc {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* Holdings Cards Grid */
+  .holdings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+  }
+
+  .holding-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  .holding-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+    border-color: color-mix(in srgb, var(--up-maroon) 42%, var(--rule-strong));
+  }
+
+  .holding-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .course-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--up-maroon);
+    background: var(--up-maroon-soft);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .size-pill {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-tint);
+    border: 1px solid var(--rule);
+    color: var(--ink-secondary);
+  }
+
+  .size-pill.large-external {
+    background: var(--up-gold-soft);
+    border-color: color-mix(in srgb, var(--up-gold-deep) 45%, transparent);
+    color: var(--warn);
+  }
+
+  .holding-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 17.5px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .holding-author {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .holding-summary {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tag-chip {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-tint);
+    border: 1px solid var(--rule);
+    color: var(--ink-secondary);
+  }
+
+  .holding-actions {
+    margin-top: auto;
+    padding-top: 11px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Control Command Workspace */
+  .command-panel {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  body.command-active .viewer-layout {
+    display: none;
+  }
+
+  body.command-active .command-panel {
+    display: flex;
+  }
+
+  .command-banner {
+    background: linear-gradient(135deg, var(--up-maroon-deep) 0%, var(--up-maroon) 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    border: 1px solid var(--up-gold);
+    box-shadow: var(--shadow-float);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .command-banner h2 {
+    margin: 4px 0 4px;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .command-banner p {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 720px;
+  }
+
+  .command-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .command-table-wrap {
+    overflow-x: auto;
+  }
+
+  table.catalog-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  table.catalog-table th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    text-align: left;
+    padding: 10px 10px;
+    border-bottom: 1.5px solid var(--rule-strong);
+  }
+
+  table.catalog-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  /* Document Reader & Preview Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 14, 14, 0.56);
+    backdrop-filter: blur(4px);
+    z-index: 55;
+    display: none;
+    justify-content: flex-end;
+  }
+
+  .drawer-backdrop.open {
+    display: flex;
+  }
+
+  .reader-drawer {
+    width: 100%;
+    max-width: 680px;
+    height: 100%;
+    background: var(--surface);
+    border-left: 3px solid var(--up-maroon);
+    box-shadow: var(--shadow-modal);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .drawer-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .drawer-title {
+    margin: 5px 0 0;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .drawer-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    background: var(--parchment-bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .meta-val {
+    font-size: 13px;
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  .reader-box {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--parchment-bg);
+    overflow: hidden;
+  }
+
+  .reader-box-bar {
+    padding: 8px 12px;
+    background: var(--surface-tint);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .reader-iframe {
+    width: 100%;
+    height: 440px;
+    border: 0;
+    background: #FFFFFF;
+    display: block;
+  }
+
+  .reader-pre {
+    margin: 0;
+    padding: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 360px;
+    overflow: auto;
+  }
+
+  .reader-placeholder {
+    padding: 24px 18px;
+    text-align: center;
+    color: var(--ink-secondary);
+    font-size: 13px;
+  }
+
+  .drawer-foot {
+    padding: 13px 20px;
+    border-top: 1px solid var(--rule);
+    background: var(--surface-tint);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 14, 14, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 65;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-modal);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-head {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .modal-foot {
+    padding: 13px 20px;
+    border-top: 1px solid var(--rule);
+    background: var(--surface-tint);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-field label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .form-field input[type="text"],
+  .form-field input[type="password"],
+  .form-field input[type="url"],
+  .form-field input[type="file"],
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rule-strong);
+    background: var(--parchment-bg);
+    font-size: 13.5px;
+  }
+
+  .form-field textarea {
+    min-height: 78px;
+    resize: vertical;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .callout-warn {
+    background: var(--warn-soft);
+    border: 1px solid color-mix(in srgb, var(--up-gold-deep) 40%, transparent);
+    color: var(--warn);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+
+  .callout-danger {
+    background: var(--danger-soft);
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+    color: var(--danger);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--up-maroon-deep);
+    color: #FFFFFF;
+    border: 1px solid var(--up-gold);
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 95;
+    max-width: 92vw;
+    text-align: center;
+    box-shadow: var(--shadow-modal);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 960px) {
+    .viewer-layout,
+    .command-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar-rail {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .topbar-inner,
+    .page-shell {
+      padding: 12px 14px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+    }
+
+    .form-row-2,
+    .meta-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .holdings-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body class="">
+
+<header class="up-topbar">
+  <div class="up-accent-strip" aria-hidden="true"></div>
+  <div class="topbar-inner">
+    <div class="masthead-row">
+      <div class="brand-lockup">
+        <div class="oblation-crest" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="6.2" r="2.3" fill="#FFB81C"></circle>
+            <path d="M5 10.5C8.5 11.8 15.5 11.8 19 10.5" stroke="#FFB81C" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M12 9.2V20" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M8.5 20H15.5" stroke="#FFB81C" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-kicker">University of the Philippines Tacloban · BS Biology &amp; Environmental Science</div>
+          <h1 class="brand-title">Kurt Clyde L. Diana — Digital Academic Library</h1>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="mode-switcher" role="tablist" aria-label="Workspace mode">
+          <button id="tabViewerMode" class="mode-tab active" type="button" role="tab" aria-selected="true">📖 Viewer Mode</button>
+          <button id="tabCommandMode" class="mode-tab" type="button" role="tab" aria-selected="false">🎛 Control Command</button>
+        </div>
+        <button id="themeBtn" class="btn small" type="button" title="Toggle reading room theme">🌙 Reading</button>
+      </div>
+    </div>
+
+    <div class="catalog-bar">
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search textbooks, course shelves (BIO 166, Math 50, Systematics), authors, tags, or notes...">
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort library holdings">
+          <option value="featured" selected="selected">Sort: Featured &amp; Recent</option>
+          <option value="title">Sort: Title (A–Z)</option>
+          <option value="shelf">Sort: Course Shelf</option>
+          <option value="size">Sort: File Size</option>
+        </select>
+      </div>
+      <div id="shelfPills" class="shelf-pills" role="tablist" aria-label="Course shelves"><button type="button" class="shelf-pill active" role="tab" aria-selected="true"><span>All Holdings</span><span class="shelf-count">1</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Campbell Biology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Botany</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Zoology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Microbiology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Physiology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Ecology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Environmental Science</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Limnology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Marine Ecology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Chemistry</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Biochemistry</span><span class="shelf-count">1</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Physics</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Calculus</span><span class="shelf-count">0</span></button><button type="button" class="shelf-pill" role="tab" aria-selected="false"><span>Statistics</span><span class="shelf-count">0</span></button></div>
+    </div>
+  </div>
+</header>
+
+<div class="page-shell">
+  <!-- 1. VIEWER MODE (PUBLIC ARCHIVE) -->
+  <div id="viewerWorkspace" class="viewer-layout">
+    <aside class="sidebar-rail">
+      <div class="library-card">
+        <div class="card-kicker">
+          <span>UP Tacloban Archive</span>
+          <span>PUBLIC VIEW</span>
+        </div>
+        <h2 class="scholar-title">Kurt Clyde L. Diana</h2>
+        <div class="scholar-sub">
+          BS Biology &amp; Environmental Science<br>
+          Curated course references, lab guides, and textbook links for shared study access.
+        </div>
+      </div>
+
+      <div class="library-card">
+        <div class="card-kicker">
+          <span>Course Shelves</span>
+          <span id="sidebarTotalCount">1</span>
+        </div>
+        <div id="shelfSidebarList" class="shelf-nav-list"><button type="button" class="shelf-nav-btn active"><span>All Holdings</span><span class="shelf-count">1</span></button><button type="button" class="shelf-nav-btn"><span>Campbell Biology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Botany</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Zoology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Microbiology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Physiology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Ecology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Environmental Science</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Limnology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Marine Ecology</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Chemistry</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Biochemistry</span><span class="shelf-count">1</span></button><button type="button" class="shelf-nav-btn"><span>Physics</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Calculus</span><span class="shelf-count">0</span></button><button type="button" class="shelf-nav-btn"><span>Statistics</span><span class="shelf-count">0</span></button></div>
+      </div>
+
+      <div class="library-card">
+        <div class="card-kicker">
+          <span>Large Textbooks (500 MB+)</span>
+        </div>
+        <div class="scholar-sub">
+          Textbooks 500 MB+ are linked via external / Google Drive preview &amp; download endpoints so your GitHub Pages site stays fast and under the 1 GB site limit.
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="shelf-banner">
+        <div>
+          <h2 id="viewerShelfHeading" class="shelf-banner-title">All Holdings</h2>
+          <p id="viewerShelfSub" class="shelf-banner-desc">Complete UP Tacloban BS Biology &amp; Environmental Science reading list, lab manuals, and textbook links.</p>
+        </div>
+        <div id="viewerResultSummary" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);">1 holding</div>
+      </div>
+
+      <div id="holdingsGrid" class="holdings-grid"><article class="holding-card" tabindex="0" role="button" aria-label="Inspect Biochemistry (8th Edition)">
+        <div class="holding-top">
+          <span class="course-badge">CHEM 40 · Biochemistry</span>
+          <span class="size-pill ">58.2</span>
+        </div>
+        <h3 class="holding-title">Biochemistry (8th Edition)</h3>
+        <div class="holding-author">Mary K. Campbell, Shawn O. Farrell</div>
+        <p class="holding-summary">Eighth Edition of Biochemistry by Mary K. Campbell and Shawn O. Farrell. Core textbook reference covering biomolecular structures, enzyme kinetics, metabolic pathways, and biochemical laboratory concepts.</p>
+        <div class="tag-row"><span class="tag-chip">#textbook</span><span class="tag-chip">#8th-edition</span><span class="tag-chip">#biochemistry</span><span class="tag-chip">#reference</span></div>
+        <div class="holding-actions">
+          <button class="btn primary small js-open-reader" type="button">📖 Preview &amp; Details</button>
+          <div style="display:flex;gap:6px;">
+            <a class="btn small" href="https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/preview" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">↗ External</a>
+            <button class="btn small js-quick-dl" type="button">⬇ Download</button>
+          </div>
+        </div>
+      </article></div>
+    </main>
+  </div>
+
+  <!-- 2. CONTROL COMMAND (OWNER WORKSPACE) -->
+  <section id="commandWorkspace" class="command-panel" aria-label="Control Command Workspace">
+    <div class="command-banner">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:var(--up-gold);font-weight:700;">
+          Owner Control Command · Kurt Clyde L. Diana
+        </div>
+        <h2>Catalog Management &amp; GitHub Pages Publisher</h2>
+        <p>
+          <strong>Static Hosting Notice:</strong> Edits made here save to your browser preview/storage (<code>localStorage</code>). To update the live website for everyone who visits <code>https://clvd3.github.io/Kurt-s-Digital-Archive/</code>, export a clean <strong>Public Viewer HTML (<code>index.html</code>)</strong> and commit it to GitHub.
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="openAddHoldingBtn" class="btn gold small" type="button">+ Add Catalog Item</button>
+        <button id="exportPublicIndexBtn" class="btn small" type="button">⬇ Export Public index.html</button>
+        <button id="lockCommandBtn" class="btn small" type="button">🔒 Exit Command</button>
+      </div>
+    </div>
+
+    <div class="command-grid">
+      <div class="library-card">
+        <div class="card-kicker">
+          <span>Catalog Holdings Table</span>
+          <span id="commandItemCount">1 entry</span>
+        </div>
+        <div class="command-table-wrap">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>Title &amp; Course</th>
+                <th>Source Type &amp; Size</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="commandTableBody"><tr>
+        <td>
+          <div style="font-weight:600;">Biochemistry (8th Edition)</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:2px;">
+            CHEM 40 · Biochemistry
+          </div>
+        </td>
+        <td>
+          <span class="size-pill ">58.2</span>
+        </td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn small js-edit-row" type="button">Edit</button>
+            <button class="btn small danger js-del-row" type="button">Remove</button>
+          </div>
+        </td>
+      </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="library-card">
+          <div class="card-kicker">
+            <span>500 MB+ Textbook &amp; Drive Helper</span>
+          </div>
+          <p class="scholar-sub" style="margin:0 0 10px;">
+            Paste a standard Google Drive share link below to convert it into an embeddable <code>/preview</code> URL for the inline reader, while keeping large textbooks off GitHub Pages.
+          </p>
+          <div class="form-field">
+            <label for="driveHelperInput">Google Drive Share URL</label>
+            <input id="driveHelperInput" type="url" placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing" value="https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/view?usp=drive_link">
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="convertDriveBtn" class="btn primary small" type="button">Convert to /preview Link</button>
+            <button id="copyDrivePreviewBtn" class="btn small" type="button">Copy Link</button>
+          </div>
+          <div id="driveHelperOutput" class="scholar-sub" style="margin-top:10px;font-family:var(--font-mono);font-size:11.5px;word-break:break-all;">https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/preview</div>
+        </div>
+
+        <div class="library-card">
+          <div class="card-kicker">
+            <span>Catalog Backup &amp; Restore</span>
+          </div>
+          <p class="scholar-sub" style="margin:0 0 10px;">
+            Export a JSON backup of your catalog records, import a saved JSON catalog, or restore UP Tacloban starter items.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="exportJsonBtn" class="btn small" type="button">Export JSON</button>
+            <label class="btn small" style="cursor:pointer;">
+              Import JSON
+              <input id="importJsonInput" type="file" accept="application/json,.json" style="display:none;">
+            </label>
+            <button id="resetSamplesBtn" class="btn small" type="button">Restore Starters</button>
+          </div>
+        </div>
+
+        <!-- UI Course Shelf Manager (Add & Remove Course Shelves) -->
+        <div class="library-card" id="courseShelfManagerCard">
+          <div class="card-kicker">
+            <span>Course Shelf Manager</span>
+            <span id="commandShelfCount">14 course shelves</span>
+          </div>
+          <p class="scholar-sub" style="margin:0 0 12px;">
+            Add any course shelf (e.g., <code>BIO 120</code>, <code>CHEM 31</code>) or remove existing course shelves directly from the UI. <code>All Holdings</code> remains permanent.
+          </p>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="newShelfLabelInput">Shelf Label</label>
+              <input id="newShelfLabelInput" type="text" placeholder="e.g., BIO 120 Cell &amp; Molecular Biology">
+            </div>
+            <div class="form-field">
+              <label for="newShelfCodeInput">Course Code (optional)</label>
+              <input id="newShelfCodeInput" type="text" placeholder="e.g., BIO 120">
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-top:10px;">
+            <label for="newShelfDescInput">Shelf Description (optional)</label>
+            <input id="newShelfDescInput" type="text" placeholder="Short summary of course readings, syllabi, or lab guides">
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="addShelfBtn" class="btn primary small" type="button">+ Add Shelf</button>
+          </div>
+
+          <div id="commandShelfList" class="shelf-nav-list" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);gap:6px;"><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Campbell Biology</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">CAMPBELL BIOLOGY · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Campbell Biology up" disabled="disabled" style="opacity: 0.45;">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Campbell Biology down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Botany</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">BOTANY · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Botany up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Botany down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Zoology</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">ZOOLOGY · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Zoology up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Zoology down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Microbiology</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">MICROBIOLOGY · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Microbiology up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Microbiology down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Physiology</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">PHYSIOLOGY · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Physiology up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Physiology down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ecology</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">ECOLOGY · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Ecology up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Ecology down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Environmental Science</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">ENVIRONMENTAL SCIENCE · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Environmental Science up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Environmental Science down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Limnology</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">LIMNOLOGY · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Limnology up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Limnology down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Marine Ecology</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">MARINE ECOLOGY · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Marine Ecology up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Marine Ecology down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chemistry</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">CHEMISTRY · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Chemistry up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Chemistry down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Biochemistry</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">BIOCHEMISTRY · 1 holding</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Biochemistry up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Biochemistry down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Physics</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">PHYSICS · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Physics up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Physics down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Calculus</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">CALCULUS · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Calculus up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Calculus down">↓</button><button type="button" class="btn small danger">Remove</button></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--parchment-bg); border: 1px solid var(--rule);"><div style="min-width: 0px;">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Statistics</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">STATISTICS · 0 holdings</div>
+      </div><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><button type="button" class="btn small" title="Move shelf up" aria-label="Move Statistics up">↑</button><button type="button" class="btn small" title="Move shelf down" aria-label="Move Statistics down" disabled="disabled" style="opacity: 0.45;">↓</button><button type="button" class="btn small danger">Remove</button></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Inline Reader / Preview & Download Drawer -->
+<div id="readerBackdrop" class="drawer-backdrop" aria-hidden="true">
+  <aside class="reader-drawer" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="drawer-head">
+      <div>
+        <span id="readerCourseBadge" class="course-badge">COURSE</span>
+        <h2 id="readerTitle" class="drawer-title">Textbook Title</h2>
+      </div>
+      <button id="closeReaderBtn" class="btn small" type="button">✕ Close</button>
+    </div>
+
+    <div id="readerBody" class="drawer-body"></div>
+
+    <div class="drawer-foot">
+      <div id="readerLeftActions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      <div id="readerRightActions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- Add / Edit Catalog Item Modal -->
+<div id="itemModalBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+    <div class="modal-head">
+      <h3 id="itemModalTitle" class="modal-title">Edit Catalog Holding</h3>
+      <button class="btn small" type="button" data-close-modal="itemModalBackdrop">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-field">
+        <label for="itemTitleInput">Title</label>
+        <input id="itemTitleInput" type="text" placeholder="e.g., Principles of Marine Ecology &amp; Coastal Survey" value="Biochemistry (8th Edition)">
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="itemShelfSelect">Course Shelf</label>
+          <select id="itemShelfSelect"><option value="campbell-biology">Campbell Biology</option><option value="botany">Botany</option><option value="zoology">Zoology</option><option value="microbiology">Microbiology</option><option value="physiology">Physiology</option><option value="ecology">Ecology</option><option value="environmental-science">Environmental Science</option><option value="limnology">Limnology</option><option value="marine-ecology">Marine Ecology</option><option value="chemistry">Chemistry</option><option value="biochemistry" selected="selected">Biochemistry</option><option value="physics">Physics</option><option value="calculus">Calculus</option><option value="statistics">Statistics</option></select>
+        </div>
+        <div class="form-field">
+          <label for="itemCourseCodeInput">Course Code</label>
+          <input id="itemCourseCodeInput" type="text" placeholder="e.g., BIO 166" value="CHEM 40">
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="itemAuthorInput">Author / Source</label>
+          <input id="itemAuthorInput" type="text" placeholder="e.g., Levinton / UP Tacloban Notes" value="Mary K. Campbell, Shawn O. Farrell">
+        </div>
+        <div class="form-field">
+          <label for="itemSizeLabelInput">File Size Label</label>
+          <input id="itemSizeLabelInput" type="text" placeholder="e.g., 540 MB (External PDF)" value="58.2">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="itemExternalUrlInput">External / Google Drive View or Preview URL</label>
+        <input id="itemExternalUrlInput" type="url" placeholder="https://drive.google.com/file/d/.../preview" value="https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/preview">
+      </div>
+
+      <div class="form-field">
+        <label for="itemDownloadUrlInput">Direct Download URL (optional if same as view link)</label>
+        <input id="itemDownloadUrlInput" type="url" placeholder="https://... (optional)">
+      </div>
+
+      <div class="form-field">
+        <label for="itemLocalFileInput">Or Upload Small File (&lt; 25 MiB) for Local Preview / Download</label>
+        <input id="itemLocalFileInput" type="file">
+        <div id="largeFileWarning" class="callout-warn" style="display:none;"></div>
+      </div>
+
+      <div class="form-field">
+        <label for="itemTagsInput">Tags (comma-separated)</label>
+        <input id="itemTagsInput" type="text" placeholder="e.g., textbook, 500mb+, seagrass, field-guide" value="textbook, 8th-edition, biochemistry, reference, campbell-farrell">
+      </div>
+
+      <div class="form-field">
+        <label for="itemSummaryInput">Course Notes / Abstract</label>
+        <textarea id="itemSummaryInput" placeholder="Describe chapters, lab relevance, or how viewers should open/download this file...">Eighth Edition of Biochemistry by Mary K. Campbell and Shawn O. Farrell. Core textbook reference covering biomolecular structures, enzyme kinetics, metabolic pathways, and biochemical laboratory concepts.</textarea>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+        <input id="itemFeaturedCheckbox" type="checkbox"> Feature / Pin at top of shelf
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn small" type="button" data-close-modal="itemModalBackdrop">Cancel</button>
+      <button id="saveItemBtn" class="btn primary small" type="button">Save Holding</button>
+    </div>
+  </div>
+</div>
+
+<!-- Control Command Passphrase Gate & Reset Modal -->
+<div id="authModalBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" style="max-width:460px;">
+    <div class="modal-head">
+      <h3 id="authModalTitle" class="modal-title">Unlock Control Command</h3>
+      <button class="btn small" type="button" data-close-modal="authModalBackdrop">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="authModalDesc" class="scholar-sub" style="margin:0;">Enter your owner passphrase to open Control Command.</p>
+      <div class="form-field">
+        <label for="authPassInput">Owner Passphrase</label>
+        <input id="authPassInput" type="password" placeholder="Enter passphrase (min. 4 characters)" autocomplete="current-password">
+      </div>
+      <div id="authConfirmField" class="form-field" style="display:none;">
+        <label for="authConfirmInput">Confirm Passphrase</label>
+        <input id="authConfirmInput" type="password" placeholder="Re-enter passphrase" autocomplete="new-password">
+      </div>
+      <div id="resetVerifyBox" class="callout-danger" style="display:none;">
+        <div><strong>Passphrase-Confirmed Reset:</strong> Enter your <em>current</em> passphrase above and check confirmation below to clear the stored passphrase hash.</div>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input id="resetConfirmCheck" type="checkbox"> I confirm clearing the owner passphrase hash
+        </label>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button id="cancelResetBtn" class="btn small" type="button">Cancel</button>
+          <button id="executeVerifiedResetBtn" class="btn small danger" type="button">Verify &amp; Clear Passphrase</button>
+        </div>
+      </div>
+      <div id="authStatusMsg" class="scholar-sub" style="font-weight:500;"></div>
+    </div>
+    <div class="modal-foot">
+      <button id="openResetFlowBtn" class="btn small danger" type="button" style="margin-right: auto; display: inline-flex;">Reset Passphrase</button>
+      <button class="btn small" type="button" data-close-modal="authModalBackdrop">Cancel</button>
+      <button id="submitAuthBtn" class="btn primary small" type="button">Unlock Command</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div id="confirmBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" style="max-width:420px;">
+    <div class="modal-head">
+      <h3 id="confirmTitle" class="modal-title">Confirm Action</h3>
+      <button class="btn small" type="button" data-close-modal="confirmBackdrop">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirmMessage" class="scholar-sub" style="margin:0;"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn small" type="button" data-close-modal="confirmBackdrop">Cancel</button>
+      <button id="confirmProceedBtn" class="btn small danger" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">Updated catalog item.</div>
+
+<!-- Embedded Catalog State -->
+<script id="library-catalog-data" type="application/json">
+{
+  "defaultCommandUnlocked": false,
+  "auth": {
+    "salt": "5cadefdaff4c545a7855e7b565ee4fc3",
+    "hash": "b8bb311b549ed346dfe256314d3b4d73647becc5772d61720f087af30caf4dd2"
+  },
+  "shelves": [
+    {
+      "id": "all",
+      "label": "All Holdings",
+      "code": "ALL",
+      "desc": "Complete UP Tacloban BS Biology & Environmental Science reading list, lab manuals, and textbook links."
+    },
+    {
+      "id": "campbell-biology",
+      "label": "Campbell Biology",
+      "code": "CAMPBELL BIOLOGY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Campbell Biology."
+    },
+    {
+      "id": "botany",
+      "label": "Botany",
+      "code": "BOTANY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Botany."
+    },
+    {
+      "id": "zoology",
+      "label": "Zoology",
+      "code": "ZOOLOGY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Zoology."
+    },
+    {
+      "id": "microbiology",
+      "label": "Microbiology",
+      "code": "MICROBIOLOGY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Microbiology."
+    },
+    {
+      "id": "physiology",
+      "label": "Physiology",
+      "code": "PHYSIOLOGY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Physiology."
+    },
+    {
+      "id": "ecology",
+      "label": "Ecology",
+      "code": "ECOLOGY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Ecology."
+    },
+    {
+      "id": "environmental-science",
+      "label": "Environmental Science",
+      "code": "ENVIRONMENTAL SCIENCE",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Environmental Science."
+    },
+    {
+      "id": "limnology",
+      "label": "Limnology",
+      "code": "LIMNOLOGY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Limnology."
+    },
+    {
+      "id": "marine-ecology",
+      "label": "Marine Ecology",
+      "code": "MARINE ECOLOGY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Marine Ecology."
+    },
+    {
+      "id": "chemistry",
+      "label": "Chemistry",
+      "code": "CHEMISTRY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Chemistry."
+    },
+    {
+      "id": "biochemistry",
+      "label": "Biochemistry",
+      "code": "BIOCHEMISTRY",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Biochemistry."
+    },
+    {
+      "id": "physics",
+      "label": "Physics",
+      "code": "PHYSICS",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Physics."
+    },
+    {
+      "id": "calculus",
+      "label": "Calculus",
+      "code": "CALCULUS",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Calculus."
+    },
+    {
+      "id": "statistics",
+      "label": "Statistics",
+      "code": "STATISTICS",
+      "desc": "Course readings, syllabi, lab manuals, and reference materials for Statistics."
+    }
+  ],
+  "holdings": [
+    {
+      "id": "holding-1796237576049-7t9q",
+      "title": "Biochemistry (8th Edition)",
+      "shelf": "biochemistry",
+      "courseCode": "CHEM 40",
+      "author": "Mary K. Campbell, Shawn O. Farrell",
+      "sizeLabel": "58.2",
+      "isLargeExternal": false,
+      "viewUrl": "https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/preview",
+      "downloadUrl": "https://drive.google.com/file/d/1EO6gW7iltgSsI0zKMffTvWOOR1nZoMh3/preview",
+      "fileName": "",
+      "mimeType": "",
+      "dataUrl": "",
+      "notesText": "Eighth Edition of Biochemistry by Mary K. Campbell and Shawn O. Farrell. Core textbook reference covering biomolecular structures, enzyme kinetics, metabolic pathways, and biochemical laboratory concepts.",
+      "tags": [
+        "textbook",
+        "8th-edition",
+        "biochemistry",
+        "reference",
+        "campbell-farrell"
+      ],
+      "featured": false,
+      "addedAt": 1796237576049
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  const STORAGE_KEY = "up_tacloban_kurt_library_v2";
+  const THEME_KEY = "up_tacloban_kurt_library_theme_v2";
+
+  // Default UP Tacloban BS Biology & Environmental Science shelves
+  const DEFAULT_COURSE_SHELVES = [
+    {
+      id: "all",
+      label: "All Holdings",
+      code: "ALL",
+      desc: "Complete UP Tacloban BS Biology & Environmental Science reading list, lab manuals, and textbook links."
+    },
+    {
+      id: "marine-ecology",
+      label: "BIO 166 Marine Ecology",
+      code: "BIO 166",
+      desc: "Coastal & marine ecology, intertidal transects, seagrass/mangrove habitats, and benthic surveys."
+    },
+    {
+      id: "systematics",
+      label: "Biological Systematics",
+      code: "SYS",
+      desc: "Taxonomy, phylogenetic systematics, dichotomous keys, and comparative morphology."
+    },
+    {
+      id: "microbiology",
+      label: "Microbiology",
+      code: "MICRO",
+      desc: "Microbial diversity, staining protocols, growth kinetics, and environmental microbiology."
+    },
+    {
+      id: "biochemistry",
+      label: "Biochemistry",
+      code: "BIOCHEM",
+      desc: "Biomolecules, metabolic pathways, enzymology, and bioenergetics."
+    },
+    {
+      id: "aquatic-ecology",
+      label: "Aquatic Ecology",
+      code: "AQUA",
+      desc: "Freshwater, estuarine, and coastal water systems, limnology, and watershed dynamics."
+    },
+    {
+      id: "math-50",
+      label: "Calculus / Math 50",
+      code: "MATH 50",
+      desc: "Limits, derivatives, integrals, and mathematical modeling for biological & environmental sciences."
+    },
+    {
+      id: "statistics",
+      label: "Statistics",
+      code: "STAT",
+      desc: "Probability distributions, hypothesis testing, experimental design, and data analysis."
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+
+  function cloneDefaultShelves() {
+    return DEFAULT_COURSE_SHELVES.map((s) => ({ ...s }));
+  }
+
+  function slugifyShelfId(rawText) {
+    const cleaned = String(rawText || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    if (!cleaned || cleaned === "all") return "course-shelf";
+    return cleaned;
+  }
+
+  function normalizeShelves(rawShelves) {
+    const source = Array.isArray(rawShelves) && rawShelves.length ? rawShelves : cloneDefaultShelves();
+    const seenIds = new Set();
+    const normalized = [];
+
+    source.forEach((entry, idx) => {
+      if (!entry || typeof entry !== "object") return;
+      const isAll = entry.id === "all" || (idx === 0 && !entry.id && String(entry.label || "").toLowerCase().includes("all"));
+      let id = isAll ? "all" : slugifyShelfId(entry.id || entry.code || entry.label || `shelf-${idx + 1}`);
+
+      if (!isAll) {
+        let candidate = id;
+        let counter = 2;
+        while (seenIds.has(candidate)) {
+          candidate = `${id}-${counter}`;
+          counter += 1;
+        }
+        id = candidate;
+      }
+      seenIds.add(id);
+
+      const label = isAll
+        ? (String(entry.label || "").trim() || "All Holdings")
+        : (String(entry.label || entry.code || id).trim());
+      const code = isAll
+        ? "ALL"
+        : (String(entry.code || "").trim() || label.split(/[\s—–-]+/).slice(0, 2).join(" ").toUpperCase());
+      const desc = String(entry.desc || "").trim() || (isAll
+        ? "Complete UP Tacloban BS Biology & Environmental Science reading list, lab manuals, and textbook links."
+        : `Course readings, syllabi, lab manuals, and reference materials for ${label}.`);
+
+      normalized.push({ id, label, code, desc });
+    });
+
+    if (!normalized.some((s) => s.id === "all")) {
+      normalized.unshift({ ...DEFAULT_COURSE_SHELVES[0] });
+    }
+    return normalized;
+  }
+
+  function createStarterHoldings() {
+    const now = Date.now();
+    return [
+      {
+        id: "upt-bio166-500mb",
+        title: "Marine Ecology: Seagrass, Coral & Coastal Field Reference (500 MB+ External Textbook)",
+        shelf: "marine-ecology",
+        courseCode: "BIO 166",
+        author: "Coastal & Marine Ecology Compendium · UP Tacloban Reference",
+        sizeLabel: "540 MB (External Drive)",
+        isLargeExternal: true,
+        viewUrl: "https://drive.google.com/file/d/REPLACE_WITH_BIO166_DRIVE_ID/preview",
+        downloadUrl: "https://drive.google.com/file/d/REPLACE_WITH_BIO166_DRIVE_ID/view?usp=sharing",
+        fileName: "BIO166_Marine_Ecology_Textbook_540MB.pdf",
+        mimeType: "application/pdf",
+        dataUrl: "",
+        notesText:
+`# BIO 166 Marine Ecology — 500 MB+ Textbook Entry
+
+- **Hosting Strategy**: Stored on external cloud storage / Google Drive rather than GitHub Pages so the repository stays well below the 1 GB GitHub Pages site limit.
+- **How to Update**: In **Control Command**, paste your real Google Drive file share link into the Drive Helper or edit this holding's View/Download URLs.`,
+        tags: ["500mb+", "marine-ecology", "seagrass", "textbook"],
+        featured: true,
+        addedAt: now - 1000 * 60 * 60 * 72
+      },
+      {
+        id: "upt-aqua-500mb",
+        title: "Aquatic & Estuarine Ecology: Watersheds, Plankton & Water Quality (500 MB+ External Textbook)",
+        shelf: "aquatic-ecology",
+        courseCode: "AQUA ECO",
+        author: "Limnology & Estuarine Studies Reference",
+        sizeLabel: "620 MB (External Drive)",
+        isLargeExternal: true,
+        viewUrl: "https://drive.google.com/file/d/REPLACE_WITH_AQUATIC_DRIVE_ID/preview",
+        downloadUrl: "https://drive.google.com/file/d/REPLACE_WITH_AQUATIC_DRIVE_ID/view?usp=sharing",
+        fileName: "Aquatic_Ecology_Reference_620MB.pdf",
+        mimeType: "application/pdf",
+        dataUrl: "",
+        notesText:
+`# Aquatic Ecology — Large Reference Textbook (620 MB)
+
+- Covers freshwater-to-marine gradients, dissolved oxygen/salinity profiles, and benthic/planktonic community structure.
+- Replace the placeholder Drive ID in **Control Command** once uploaded to your external storage.`,
+        tags: ["500mb+", "aquatic-ecology", "estuary", "textbook"],
+        featured: true,
+        addedAt: now - 1000 * 60 * 60 * 60
+      },
+      {
+        id: "upt-sys-1",
+        title: "Biological Systematics: Phylogeny, Nomenclature & Taxonomic Keys",
+        shelf: "systematics",
+        courseCode: "BIO SYS",
+        author: "BS Biology Systematics Study Notes",
+        sizeLabel: "4.2 MB",
+        isLargeExternal: false,
+        viewUrl: "",
+        downloadUrl: "",
+        fileName: "Biological_Systematics_Guide.md",
+        mimeType: "text/markdown",
+        dataUrl: "",
+        notesText:
+`# Biological Systematics Study Guide
+
+- **Monophyly vs. Paraphyly**: Clades include an ancestor and all descendants; paraphyletic groupings omit one or more descendant lineages.
+- **Character States**: Distinguish ancestral (plesiomorphic) from derived (apomorphic) traits before building cladograms.`,
+        tags: ["systematics", "phylogeny", "taxonomy"],
+        featured: false,
+        addedAt: now - 1000 * 60 * 60 * 48
+      },
+      {
+        id: "upt-micro-1",
+        title: "General Microbiology: Staining, Growth Curves & Environmental Microbes",
+        shelf: "microbiology",
+        courseCode: "MICRO",
+        author: "Microbiology Lab & Lecture Compendium",
+        sizeLabel: "6.8 MB",
+        isLargeExternal: false,
+        viewUrl: "",
+        downloadUrl: "",
+        fileName: "Microbiology_Lab_Summary.txt",
+        mimeType: "text/plain",
+        dataUrl: "",
+        notesText:
+`MICROBIOLOGY CORE BENCH SUMMARY
+------------------------------------------------------------
+1. Aseptic technique & flame/biosafety awareness before handling cultures.
+2. Gram stain differentiation: peptidoglycan thickness & crystal violet-iodine retention.
+3. Growth phases: lag, exponential (log), stationary, and death phase.`,
+        tags: ["microbiology", "lab-notes", "staining"],
+        featured: false,
+        addedAt: now - 1000 * 60 * 60 * 36
+      },
+      {
+        id: "upt-biochem-1",
+        title: "Biochemistry: Biomolecules, Enzymes & Cellular Bioenergetics",
+        shelf: "biochemistry",
+        courseCode: "BIOCHEM",
+        author: "Biochemistry Lecture Notes",
+        sizeLabel: "5.4 MB",
+        isLargeExternal: false,
+        viewUrl: "",
+        downloadUrl: "",
+        fileName: "Biochemistry_Metabolism_Notes.md",
+        mimeType: "text/markdown",
+        dataUrl: "",
+        notesText:
+`# Biochemistry Key Topics
+
+- **Macromolecules**: Amino acid R-groups, nucleotide base pairing, lipid bilayers, and carbohydrate linkages.
+- **Enzymes & Metabolism**: Michaelis-Menten kinetics, competitive vs. non-competitive inhibition, glycolysis, and citric acid cycle.`,
+        tags: ["biochemistry", "enzymes", "metabolism"],
+        featured: false,
+        addedAt: now - 1000 * 60 * 60 * 24
+      },
+      {
+        id: "upt-math50-1",
+        title: "Calculus / Math 50: Limits, Rates of Change & Definite Integrals",
+        shelf: "math-50",
+        courseCode: "MATH 50",
+        author: "Math 50 Problem Set Notes",
+        sizeLabel: "2.1 MB",
+        isLargeExternal: false,
+        viewUrl: "",
+        downloadUrl: "",
+        fileName: "Math50_Calculus_Checklist.txt",
+        mimeType: "text/plain",
+        dataUrl: "",
+        notesText:
+`MATH 50 (CALCULUS) STUDY CHECKLIST
+------------------------------------------------------------
+- Limits & continuity: check left/right limits and removable vs. jump discontinuities.
+- Derivatives: chain rule, product/quotient rules, and rate-of-change interpretation.
+- Integrals: Fundamental Theorem of Calculus and net accumulation over an interval.`,
+        tags: ["math-50", "calculus", "integrals"],
+        featured: false,
+        addedAt: now - 1000 * 60 * 60 * 14
+      },
+      {
+        id: "upt-stat-1",
+        title: "Biostatistics: Sampling Design, Distributions & Hypothesis Testing",
+        shelf: "statistics",
+        courseCode: "STAT",
+        author: "Quantitative Biology & Statistics Notes",
+        sizeLabel: "1.9 MB",
+        isLargeExternal: false,
+        viewUrl: "",
+        downloadUrl: "",
+        fileName: "Statistics_Inference_Guide.md",
+        mimeType: "text/markdown",
+        dataUrl: "",
+        notesText:
+`# Biostatistics & Data Analysis Notes
+
+- Define population, sample, replication units, and potential confounding variables first.
+- Check normality/variance assumptions and report effect sizes alongside p-values and confidence intervals.`,
+        tags: ["statistics", "biostats", "sampling"],
+        featured: false,
+        addedAt: now - 1000 * 60 * 60 * 6
+      }
+    ];
+  }
+
+  function loadEmbeddedData() {
+    try {
+      return JSON.parse($("library-catalog-data").textContent);
+    } catch {
+      return { defaultCommandUnlocked: false, auth: { salt: "", hash: "" }, shelves: [], holdings: [] };
+    }
+  }
+
+  function loadInitialState() {
+    const embedded = loadEmbeddedData();
+    const hasEmbeddedHoldings = Array.isArray(embedded.holdings) && embedded.holdings.length > 0;
+    const hasEmbeddedShelves = Array.isArray(embedded.shelves) && embedded.shelves.length > 0;
+
+    if (embedded.defaultCommandUnlocked === true && hasEmbeddedHoldings) {
+      return {
+        auth: embedded.auth || { salt: "", hash: "" },
+        shelves: normalizeShelves(embedded.shelves),
+        holdings: embedded.holdings
+      };
+    }
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.holdings)) {
+          const shelvesSource = (Array.isArray(parsed.shelves) && parsed.shelves.length)
+            ? parsed.shelves
+            : (hasEmbeddedShelves ? embedded.shelves : cloneDefaultShelves());
+          return {
+            auth: parsed.auth || embedded.auth || { salt: "", hash: "" },
+            shelves: normalizeShelves(shelvesSource),
+            holdings: parsed.holdings
+          };
+        }
+      }
+    } catch (err) {
+      console.warn("Storage read fallback:", err);
+    }
+
+    return {
+      auth: embedded.auth || { salt: "", hash: "" },
+      shelves: normalizeShelves(hasEmbeddedShelves ? embedded.shelves : cloneDefaultShelves()),
+      holdings: hasEmbeddedHoldings ? embedded.holdings : createStarterHoldings()
+    };
+  }
+
+  let state = loadInitialState();
+  let isCommandAuthenticated = false;
+  let activeShelf = "all";
+  let sortMode = "featured";
+  let searchTerm = "";
+  let editingItemId = null;
+  let pendingConfirmFn = null;
+  let authFlowMode = "setup"; // "setup" | "unlock"
+  let postAuthCallback = null;
+
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function persistLocalState() {
+    state.shelves = normalizeShelves(state.shelves);
+    const snapshot = {
+      defaultCommandUnlocked: false,
+      auth: state.auth,
+      shelves: state.shelves,
+      holdings: state.holdings
+    };
+    $("library-catalog-data").textContent = "\n" + JSON.stringify(snapshot, null, 2) + "\n";
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        auth: state.auth,
+        shelves: state.shelves,
+        holdings: state.holdings
+      }));
+      return true;
+    } catch (err) {
+      console.error("localStorage save warning:", err);
+      showToast("Browser storage limit reached — consider using external links for large files.");
+      return false;
+    }
+  }
+
+  // Theme
+  function setTheme(dark) {
+    document.body.classList.toggle("dark-reading", dark);
+    $("themeBtn").textContent = dark ? "☀ Day" : "🌙 Reading";
+    try {
+      localStorage.setItem(THEME_KEY, dark ? "1" : "0");
+    } catch {}
+  }
+
+  (() => {
+    let dark = false;
+    try {
+      dark = localStorage.getItem(THEME_KEY) === "1";
+    } catch {}
+    setTheme(dark);
+  })();
+
+  $("themeBtn").addEventListener("click", () => {
+    setTheme(!document.body.classList.contains("dark-reading"));
+  });
+
+  // Web Crypto PBKDF2-SHA256 Passphrase Helpers
+  function bytesToHex(bytes) {
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function hexToBytes(hex) {
+    const out = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < out.length; i++) {
+      out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    }
+    return out;
+  }
+
+  function randomHex(len = 16) {
+    const arr = new Uint8Array(len);
+    crypto.getRandomValues(arr);
+    return bytesToHex(arr);
+  }
+
+  async function derivePassphraseHash(passphrase, saltHex) {
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey(
+      "raw",
+      enc.encode(passphrase),
+      { name: "PBKDF2" },
+      false,
+      ["deriveBits"]
+    );
+    const derived = await crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        salt: hexToBytes(saltHex),
+        iterations: 120000,
+        hash: "SHA-256"
+      },
+      keyMaterial,
+      256
+    );
+    return bytesToHex(new Uint8Array(derived));
+  }
+
+  function constantTimeMatch(a, b) {
+    if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) {
+      diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    }
+    return diff === 0;
+  }
+
+  async function verifyCurrentPassphrase(inputPass) {
+    if (!state.auth || !state.auth.salt || !state.auth.hash || !inputPass) return false;
+    const candidate = await derivePassphraseHash(inputPass, state.auth.salt);
+    return constantTimeMatch(candidate, state.auth.hash);
+  }
+
+  // Mode Switching: Viewer Mode vs Control Command
+  function applyWorkspaceMode(showCommand) {
+    const activeCmd = Boolean(showCommand && isCommandAuthenticated);
+    document.body.classList.toggle("command-active", activeCmd);
+    $("tabViewerMode").classList.toggle("active", !activeCmd);
+    $("tabViewerMode").setAttribute("aria-selected", String(!activeCmd));
+    $("tabCommandMode").classList.toggle("active", activeCmd);
+    $("tabCommandMode").setAttribute("aria-selected", String(activeCmd));
+    if (activeCmd) {
+      renderCommandTable();
+      renderCommandShelves();
+    }
+  }
+
+  $("tabViewerMode").addEventListener("click", () => {
+    applyWorkspaceMode(false);
+  });
+
+  $("tabCommandMode").addEventListener("click", () => {
+    if (isCommandAuthenticated) {
+      applyWorkspaceMode(true);
+      return;
+    }
+    openAuthGate(() => {
+      applyWorkspaceMode(true);
+      showToast("Entered Control Command.");
+    });
+  });
+
+  $("lockCommandBtn").addEventListener("click", () => {
+    isCommandAuthenticated = false;
+    applyWorkspaceMode(false);
+    showToast("Exited Control Command — returned to Viewer Mode.");
+  });
+
+  function hideResetVerificationBox() {
+    $("resetVerifyBox").style.display = "none";
+    $("resetConfirmCheck").checked = false;
+    $("authPassInput").placeholder = "Enter passphrase (min. 4 characters)";
+  }
+
+  function openAuthGate(onSuccess) {
+    postAuthCallback = onSuccess || null;
+    const hasPassphrase = Boolean(state.auth && state.auth.salt && state.auth.hash);
+    $("authPassInput").value = "";
+    $("authConfirmInput").value = "";
+    $("authStatusMsg").textContent = "";
+    hideResetVerificationBox();
+
+    if (!hasPassphrase) {
+      authFlowMode = "setup";
+      $("authModalTitle").textContent = "Set Control Command Passphrase";
+      $("authModalDesc").textContent = "Create a passphrase to protect Control Command editing and snapshot tools. Casual viewers only see the public archive.";
+      $("authConfirmField").style.display = "flex";
+      $("openResetFlowBtn").style.display = "none";
+      $("submitAuthBtn").textContent = "Set Passphrase & Open";
+    } else {
+      authFlowMode = "unlock";
+      $("authModalTitle").textContent = "Unlock Control Command";
+      $("authModalDesc").textContent = "Enter your owner passphrase to open Control Command.";
+      $("authConfirmField").style.display = "none";
+      $("openResetFlowBtn").style.display = "inline-flex";
+      $("submitAuthBtn").textContent = "Unlock Command";
+    }
+
+    openModal("authModalBackdrop");
+    setTimeout(() => $("authPassInput").focus(), 60);
+  }
+
+  $("submitAuthBtn").addEventListener("click", async () => {
+    const p1 = $("authPassInput").value;
+    if (!p1 || p1.length < 4) {
+      $("authStatusMsg").textContent = "Enter a passphrase of at least 4 characters.";
+      return;
+    }
+
+    try {
+      if (authFlowMode === "setup") {
+        const p2 = $("authConfirmInput").value;
+        if (p1 !== p2) {
+          $("authStatusMsg").textContent = "Passphrases do not match.";
+          return;
+        }
+        const salt = randomHex(16);
+        const hash = await derivePassphraseHash(p1, salt);
+        state.auth = { salt, hash };
+        persistLocalState();
+        isCommandAuthenticated = true;
+        closeModal("authModalBackdrop");
+        const fn = postAuthCallback;
+        postAuthCallback = null;
+        if (typeof fn === "function") fn();
+      } else {
+        const valid = await verifyCurrentPassphrase(p1);
+        if (!valid) {
+          isCommandAuthenticated = false;
+          $("authStatusMsg").textContent = "Incorrect passphrase. Access denied.";
+          return;
+        }
+        isCommandAuthenticated = true;
+        closeModal("authModalBackdrop");
+        const fn = postAuthCallback;
+        postAuthCallback = null;
+        if (typeof fn === "function") fn();
+      }
+    } catch (err) {
+      console.error(err);
+      isCommandAuthenticated = false;
+      $("authStatusMsg").textContent = "Unable to verify passphrase in this browser environment.";
+    }
+  });
+
+  // Reset requires explicit checkbox confirmation AND valid current passphrase verification
+  $("openResetFlowBtn").addEventListener("click", () => {
+    if (!state.auth || !state.auth.salt || !state.auth.hash) {
+      showToast("No passphrase hash is currently stored.");
+      return;
+    }
+    $("resetVerifyBox").style.display = "flex";
+    $("resetConfirmCheck").checked = false;
+    $("authPassInput").placeholder = "Enter CURRENT passphrase to verify reset...";
+    $("authStatusMsg").textContent = "Reset requires both your current passphrase and confirmation checkbox.";
+    $("authPassInput").focus();
+  });
+
+  $("cancelResetBtn").addEventListener("click", () => {
+    hideResetVerificationBox();
+    $("authStatusMsg").textContent = "Reset cancelled.";
+  });
+
+  $("executeVerifiedResetBtn").addEventListener("click", async () => {
+    const currentPass = $("authPassInput").value;
+    const isChecked = $("resetConfirmCheck").checked;
+
+    if (!isChecked) {
+      $("authStatusMsg").textContent = "Check the confirmation box first. Reset aborted.";
+      return;
+    }
+    if (!currentPass) {
+      $("authStatusMsg").textContent = "Enter your current passphrase to verify reset. Reset aborted.";
+      return;
+    }
+
+    try {
+      const ok = await verifyCurrentPassphrase(currentPass);
+      if (!ok) {
+        isCommandAuthenticated = false;
+        applyWorkspaceMode(false);
+        $("resetConfirmCheck").checked = false;
+        $("authStatusMsg").textContent = "Current passphrase check failed. Reset aborted; remains locked.";
+        return;
+      }
+
+      state.auth = { salt: "", hash: "" };
+      isCommandAuthenticated = false;
+      persistLocalState();
+      applyWorkspaceMode(false);
+      hideResetVerificationBox();
+      closeModal("authModalBackdrop");
+      showToast("Passphrase verified and cleared. Set a new passphrase to enter Control Command.");
+    } catch (err) {
+      console.error(err);
+      isCommandAuthenticated = false;
+      applyWorkspaceMode(false);
+      $("authStatusMsg").textContent = "Verification error. Reset aborted.";
+    }
+  });
+
+  // Google Drive Link Helper
+  function extractDriveFileId(urlStr) {
+    if (!urlStr) return "";
+    const trimmed = urlStr.trim();
+    const m1 = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/);
+    if (m1 && m1[1]) return m1[1];
+    const m2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+    if (m2 && m2[1]) return m2[1];
+    return "";
+  }
+
+  function toDrivePreviewUrl(urlStr) {
+    const fileId = extractDriveFileId(urlStr);
+    if (fileId) {
+      return `https://drive.google.com/file/d/${fileId}/preview`;
+    }
+    return (urlStr || "").trim();
+  }
+
+  $("convertDriveBtn").addEventListener("click", () => {
+    const raw = $("driveHelperInput").value.trim();
+    if (!raw) {
+      showToast("Paste a Google Drive link first.");
+      return;
+    }
+    const previewUrl = toDrivePreviewUrl(raw);
+    $("driveHelperOutput").textContent = previewUrl;
+    if (extractDriveFileId(raw)) {
+      showToast("Converted to /preview URL.");
+    } else {
+      showToast("Could not parse a Drive file ID; showing trimmed URL.");
+    }
+  });
+
+  $("copyDrivePreviewBtn").addEventListener("click", () => {
+    const txt = $("driveHelperOutput").textContent.trim();
+    if (!txt) {
+      showToast("Convert a link first.");
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    showToast("Copied preview URL to clipboard.");
+  });
+
+  // Shelves & Filtering
+  function getShelfMeta(shelfId) {
+    const shelves = Array.isArray(state.shelves) && state.shelves.length ? state.shelves : DEFAULT_COURSE_SHELVES;
+    return shelves.find((s) => s.id === shelfId) || shelves[0];
+  }
+
+  function getShelfCount(shelfId) {
+    if (shelfId === "all") return state.holdings.length;
+    return state.holdings.filter((h) => h.shelf === shelfId).length;
+  }
+
+  function renderShelves() {
+    const shelves = Array.isArray(state.shelves) && state.shelves.length ? state.shelves : DEFAULT_COURSE_SHELVES;
+    if (!shelves.some((s) => s.id === activeShelf)) {
+      activeShelf = "all";
+    }
+
+    const pillsEl = $("shelfPills");
+    const sideEl = $("shelfSidebarList");
+    pillsEl.innerHTML = "";
+    sideEl.innerHTML = "";
+
+    shelves.forEach((shelf) => {
+      const count = getShelfCount(shelf.id);
+      const isSelected = activeShelf === shelf.id;
+
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "shelf-pill" + (isSelected ? " active" : "");
+      pill.setAttribute("role", "tab");
+      pill.setAttribute("aria-selected", String(isSelected));
+      pill.innerHTML = `<span>${escapeHtml(shelf.label)}</span><span class="shelf-count">${count}</span>`;
+      pill.addEventListener("click", () => {
+        activeShelf = shelf.id;
+        renderAll();
+      });
+      pillsEl.appendChild(pill);
+
+      const navBtn = document.createElement("button");
+      navBtn.type = "button";
+      navBtn.className = "shelf-nav-btn" + (isSelected ? " active" : "");
+      navBtn.innerHTML = `<span>${escapeHtml(shelf.label)}</span><span class="shelf-count">${count}</span>`;
+      navBtn.addEventListener("click", () => {
+        activeShelf = shelf.id;
+        renderAll();
+      });
+      sideEl.appendChild(navBtn);
+    });
+
+    const meta = getShelfMeta(activeShelf);
+    $("viewerShelfHeading").textContent = meta.label;
+    $("viewerShelfSub").textContent = meta.desc;
+    $("sidebarTotalCount").textContent = String(state.holdings.length);
+  }
+
+  function removeShelfById(shelfId) {
+    if (!isCommandAuthenticated || shelfId === "all") return;
+    const shelf = state.shelves.find((s) => s.id === shelfId);
+    if (!shelf) return;
+
+    const affectedCount = state.holdings.filter((h) => h.shelf === shelfId).length;
+    const remaining = state.shelves.filter((s) => s.id !== shelfId && s.id !== "all");
+    const fallback = remaining[0] || getShelfMeta("all");
+
+    const applyRemoval = () => {
+      state.holdings.forEach((h) => {
+        if (h.shelf === shelfId) {
+          h.shelf = fallback.id;
+        }
+      });
+      state.shelves = state.shelves.filter((s) => s.id !== shelfId);
+      if (activeShelf === shelfId) {
+        activeShelf = "all";
+      }
+      persistLocalState();
+      renderAll();
+      showToast(`Removed shelf "${shelf.label}".`);
+    };
+
+    if (affectedCount > 0) {
+      openConfirm(
+        "Remove Course Shelf",
+        `Remove "${shelf.label}"? ${affectedCount} ${affectedCount === 1 ? "holding" : "holdings"} under this shelf will be reassigned to "${fallback.label}".`,
+        applyRemoval
+      );
+    } else {
+      applyRemoval();
+    }
+  }
+
+  $("addShelfBtn").addEventListener("click", () => {
+    if (!isCommandAuthenticated) {
+      showToast("Unlock Control Command first.");
+      return;
+    }
+
+    const rawLabel = $("newShelfLabelInput").value.trim();
+    const rawCode = $("newShelfCodeInput").value.trim();
+    const rawDesc = $("newShelfDescInput").value.trim();
+
+    if (!rawLabel && !rawCode) {
+      showToast("Enter a shelf label or course code.");
+      return;
+    }
+
+    const label = rawLabel || rawCode;
+    const code = rawCode || label.split(/[\s—–-]+/).slice(0, 2).join(" ").toUpperCase();
+
+    const duplicate = state.shelves.some(
+      (s) => s.label.toLowerCase() === label.toLowerCase()
+    );
+    if (duplicate) {
+      showToast(`A shelf named "${label}" already exists.`);
+      return;
+    }
+
+    const baseSlug = slugifyShelfId(code || label);
+    const existingIds = new Set(state.shelves.map((s) => s.id));
+    let id = baseSlug;
+    let counter = 2;
+    while (existingIds.has(id)) {
+      id = `${baseSlug}-${counter}`;
+      counter += 1;
+    }
+
+    state.shelves.push({
+      id,
+      label,
+      code,
+      desc: rawDesc || `Course readings, syllabi, lab manuals, and reference materials for ${label}.`
+    });
+
+    $("newShelfLabelInput").value = "";
+    $("newShelfCodeInput").value = "";
+    $("newShelfDescInput").value = "";
+
+    persistLocalState();
+    renderAll();
+    showToast(`Added shelf "${label}".`);
+  });
+
+  function renderCommandShelves() {
+    const listEl = $("commandShelfList");
+    const countEl = $("commandShelfCount");
+    if (!listEl || !countEl) return;
+
+    const shelves = Array.isArray(state.shelves) ? state.shelves : [];
+    const removableShelves = shelves.filter((s) => s.id !== "all");
+    countEl.textContent = `${removableShelves.length} course ${removableShelves.length === 1 ? "shelf" : "shelves"}`;
+    listEl.innerHTML = "";
+
+    if (!removableShelves.length) {
+      const emptyNote = document.createElement("div");
+      emptyNote.className = "scholar-sub";
+      emptyNote.style.padding = "6px 2px";
+      emptyNote.textContent = "No custom or course shelves configured yet. Use the form above to add one.";
+      listEl.appendChild(emptyNote);
+      return;
+    }
+
+    removableShelves.forEach((shelf) => {
+      const count = getShelfCount(shelf.id);
+      const fullIdx = shelves.findIndex((s) => s.id === shelf.id);
+      const firstRemovableIdx = shelves.findIndex((s) => s.id !== "all");
+      const canMoveUp = fullIdx > firstRemovableIdx && fullIdx > 0;
+      const canMoveDown = fullIdx >= 0 && fullIdx < shelves.length - 1;
+
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;background:var(--parchment-bg);border:1px solid var(--rule);";
+
+      const info = document.createElement("div");
+      info.style.minWidth = "0";
+      info.innerHTML = `
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(shelf.label)}</div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">${escapeHtml(shelf.code)} · ${count} ${count === 1 ? "holding" : "holdings"}</div>
+      `;
+
+      const controls = document.createElement("div");
+      controls.style.cssText = "display:flex;align-items:center;gap:5px;flex-shrink:0;";
+
+      const moveUpBtn = document.createElement("button");
+      moveUpBtn.type = "button";
+      moveUpBtn.className = "btn small";
+      moveUpBtn.title = "Move shelf up";
+      moveUpBtn.setAttribute("aria-label", `Move ${shelf.label} up`);
+      moveUpBtn.textContent = "↑";
+      moveUpBtn.disabled = !canMoveUp;
+      if (!canMoveUp) moveUpBtn.style.opacity = "0.45";
+      moveUpBtn.addEventListener("click", () => {
+        if (!isCommandAuthenticated || !canMoveUp) return;
+        const temp = state.shelves[fullIdx - 1];
+        state.shelves[fullIdx - 1] = state.shelves[fullIdx];
+        state.shelves[fullIdx] = temp;
+        persistLocalState();
+        renderAll();
+        showToast(`Moved "${shelf.label}" up.`);
+      });
+
+      const moveDownBtn = document.createElement("button");
+      moveDownBtn.type = "button";
+      moveDownBtn.className = "btn small";
+      moveDownBtn.title = "Move shelf down";
+      moveDownBtn.setAttribute("aria-label", `Move ${shelf.label} down`);
+      moveDownBtn.textContent = "↓";
+      moveDownBtn.disabled = !canMoveDown;
+      if (!canMoveDown) moveDownBtn.style.opacity = "0.45";
+      moveDownBtn.addEventListener("click", () => {
+        if (!isCommandAuthenticated || !canMoveDown) return;
+        const temp = state.shelves[fullIdx + 1];
+        state.shelves[fullIdx + 1] = state.shelves[fullIdx];
+        state.shelves[fullIdx] = temp;
+        persistLocalState();
+        renderAll();
+        showToast(`Moved "${shelf.label}" down.`);
+      });
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "btn small danger";
+      removeBtn.textContent = "Remove";
+      removeBtn.addEventListener("click", () => removeShelfById(shelf.id));
+
+      controls.appendChild(moveUpBtn);
+      controls.appendChild(moveDownBtn);
+      controls.appendChild(removeBtn);
+
+      row.appendChild(info);
+      row.appendChild(controls);
+      listEl.appendChild(row);
+    });
+  }
+
+  function getFilteredHoldings() {
+    const q = searchTerm.trim().toLowerCase();
+    let list = state.holdings.filter((item) => {
+      if (activeShelf !== "all" && item.shelf !== activeShelf) return false;
+      if (!q) return true;
+      const shelf = getShelfMeta(item.shelf);
+      const hay = [
+        item.title,
+        item.courseCode,
+        item.author,
+        item.sizeLabel,
+        item.notesText,
+        item.fileName,
+        shelf.label,
+        ...(Array.isArray(item.tags) ? item.tags : [])
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+
+    list = [...list].sort((a, b) => {
+      if (sortMode === "title") {
+        return (a.title || "").localeCompare(b.title || "");
+      }
+      if (sortMode === "shelf") {
+        return getShelfMeta(a.shelf).label.localeCompare(getShelfMeta(b.shelf).label);
+      }
+      if (sortMode === "size") {
+        const aBig = a.isLargeExternal ? 1 : 0;
+        const bBig = b.isLargeExternal ? 1 : 0;
+        if (bBig !== aBig) return bBig - aBig;
+        return (b.addedAt || 0) - (a.addedAt || 0);
+      }
+      const aFeat = a.featured ? 1 : 0;
+      const bFeat = b.featured ? 1 : 0;
+      if (bFeat !== aFeat) return bFeat - aFeat;
+      return (b.addedAt || 0) - (a.addedAt || 0);
+    });
+
+    return list;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str).replace(/'/g, "&#39;");
+  }
+
+  function renderViewerGrid() {
+    const grid = $("holdingsGrid");
+    const items = getFilteredHoldings();
+    $("viewerResultSummary").textContent = `${items.length} ${items.length === 1 ? "holding" : "holdings"}`;
+    grid.innerHTML = "";
+
+    if (!items.length) {
+      grid.innerHTML = `
+        <div class="library-card" style="grid-column:1/-1;text-align:center;padding:42px 20px;">
+          <h3 style="margin:0 0 6px;font-family:var(--font-serif);">No holdings match this filter</h3>
+          <p class="scholar-sub" style="margin:0;">Try clearing your search or selecting another UP Tacloban course shelf.</p>
+        </div>
+      `;
+      return;
+    }
+
+    items.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "holding-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `Inspect ${item.title}`);
+
+      const shelf = getShelfMeta(item.shelf);
+      const codeText = [item.courseCode, shelf.label].filter(Boolean).join(" · ");
+      const sizeText = item.sizeLabel || (item.isLargeExternal ? "500 MB+ External" : "Course File");
+      const hasExternal = Boolean(item.viewUrl || item.downloadUrl);
+      const hasLocalFile = Boolean(item.dataUrl || item.notesText);
+
+      const tagsHtml = Array.isArray(item.tags) && item.tags.length
+        ? `<div class="tag-row">${item.tags.slice(0, 4).map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>`
+        : "";
+
+      card.innerHTML = `
+        <div class="holding-top">
+          <span class="course-badge">${item.featured ? "★ " : ""}${escapeHtml(codeText)}</span>
+          <span class="size-pill ${item.isLargeExternal ? "large-external" : ""}">${escapeHtml(sizeText)}</span>
+        </div>
+        <h3 class="holding-title">${escapeHtml(item.title)}</h3>
+        ${item.author ? `<div class="holding-author">${escapeHtml(item.author)}</div>` : ""}
+        ${item.notesText ? `<p class="holding-summary">${escapeHtml(item.notesText)}</p>` : ""}
+        ${tagsHtml}
+        <div class="holding-actions">
+          <button class="btn primary small js-open-reader" type="button">📖 Preview &amp; Details</button>
+          <div style="display:flex;gap:6px;">
+            ${hasExternal ? `<a class="btn small" href="${escapeAttr(item.downloadUrl || item.viewUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">↗ External</a>` : ""}
+            ${hasLocalFile ? `<button class="btn small js-quick-dl" type="button">⬇ Download</button>` : ""}
+          </div>
+        </div>
+      `;
+
+      card.querySelector(".js-open-reader").addEventListener("click", (e) => {
+        e.stopPropagation();
+        openReaderDrawer(item.id);
+      });
+
+      const dlBtn = card.querySelector(".js-quick-dl");
+      if (dlBtn) {
+        dlBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerHoldingDownload(item);
+        });
+      }
+
+      card.addEventListener("click", () => openReaderDrawer(item.id));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openReaderDrawer(item.id);
+        }
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  function triggerHoldingDownload(item) {
+    if (!item) return;
+    if (item.dataUrl) {
+      const a = document.createElement("a");
+      a.href = item.dataUrl;
+      a.download = item.fileName || "holding-file";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Downloading "${item.fileName || item.title}"...`);
+      return;
+    }
+    if (item.downloadUrl) {
+      window.open(item.downloadUrl, "_blank", "noopener,noreferrer");
+      showToast("Opened external file link.");
+      return;
+    }
+    if (item.notesText) {
+      const blob = new Blob([item.notesText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = item.fileName || `${(item.title || "notes").replace(/[^a-z0-9_-]+/gi, "_")}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+      showToast(`Downloaded notes for "${item.title}".`);
+      return;
+    }
+    showToast("No direct file or download link attached to this record.");
+  }
+
+  // Reader Drawer
+  function openReaderDrawer(id) {
+    const item = state.holdings.find((h) => h.id === id);
+    if (!item) return;
+    const shelf = getShelfMeta(item.shelf);
+
+    $("readerCourseBadge").textContent = [item.courseCode, shelf.label].filter(Boolean).join(" · ");
+    $("readerTitle").textContent = item.title;
+
+    const previewUrl = toDrivePreviewUrl(item.viewUrl || item.downloadUrl || "");
+    const isPdfData = item.dataUrl && (item.mimeType === "application/pdf" || /\.pdf$/i.test(item.fileName || ""));
+    const isImgData = item.dataUrl && item.mimeType && item.mimeType.startsWith("image/");
+
+    let previewHtml = "";
+    if (isPdfData) {
+      previewHtml = `
+        <div class="reader-box-bar">
+          <span>ATTACHED PDF PREVIEW</span>
+          <span>${escapeHtml(item.fileName || "document.pdf")}</span>
+        </div>
+        <iframe class="reader-iframe" src="${escapeAttr(item.dataUrl)}" title="${escapeAttr(item.title)}"></iframe>
+      `;
+    } else if (isImgData) {
+      previewHtml = `
+        <div class="reader-box-bar">
+          <span>ATTACHED IMAGE PREVIEW</span>
+          <span>${escapeHtml(item.fileName || "image")}</span>
+        </div>
+        <div style="padding:14px;text-align:center;background:#120E0E;">
+          <img src="${escapeAttr(item.dataUrl)}" alt="${escapeAttr(item.title)}" style="max-width:100%;max-height:380px;border-radius:6px;" />
+        </div>
+      `;
+    } else if (previewUrl && /^https?:\/\//i.test(previewUrl)) {
+      const hasPlaceholderId = previewUrl.includes("REPLACE_WITH_");
+      previewHtml = `
+        <div class="reader-box-bar">
+          <span>EXTERNAL / DRIVE PREVIEW</span>
+          <span>${escapeHtml(item.sizeLabel || "External Link")}</span>
+        </div>
+        ${
+          hasPlaceholderId
+            ? `<div class="reader-placeholder">
+                This starter entry uses a placeholder Drive URL (<code>${escapeHtml(previewUrl)}</code>).<br />
+                Open <strong>Control Command</strong> to paste your real Google Drive or external file link.
+              </div>`
+            : `<iframe class="reader-iframe" src="${escapeAttr(previewUrl)}" title="${escapeAttr(item.title)}" allow="autoplay"></iframe>`
+        }
+      `;
+    } else if (item.notesText) {
+      previewHtml = `
+        <div class="reader-box-bar">
+          <span>COURSE NOTES &amp; SUMMARY</span>
+          <span>${escapeHtml(item.fileName || "notes.txt")}</span>
+        </div>
+        <pre class="reader-pre">${escapeHtml(item.notesText)}</pre>
+      `;
+    } else {
+      previewHtml = `
+        <div class="reader-box-bar">
+          <span>CATALOG RECORD</span>
+          <span>${escapeHtml(item.sizeLabel || "Reference")}</span>
+        </div>
+        <div class="reader-placeholder">No inline preview available for this record.</div>
+      `;
+    }
+
+    const tagsHtml = Array.isArray(item.tags) && item.tags.length
+      ? `<div class="tag-row">${item.tags.map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>`
+      : `<span class="scholar-sub">No tags listed.</span>`;
+
+    $("readerBody").innerHTML = `
+      <div class="meta-grid">
+        <div>
+          <div class="meta-label">Author / Source</div>
+          <div class="meta-val">${escapeHtml(item.author || "UP Tacloban Reference")}</div>
+        </div>
+        <div>
+          <div class="meta-label">Size / Hosting</div>
+          <div class="meta-val">${escapeHtml(item.sizeLabel || "—")}</div>
+        </div>
+        <div>
+          <div class="meta-label">Course Shelf</div>
+          <div class="meta-val">${escapeHtml(shelf.label)}</div>
+        </div>
+        <div>
+          <div class="meta-label">Reference File</div>
+          <div class="meta-val" style="font-family:var(--font-mono);font-size:12px;">${escapeHtml(item.fileName || "External / Notes")}</div>
+        </div>
+      </div>
+
+      <div class="reader-box">${previewHtml}</div>
+
+      <div>
+        <div class="meta-label" style="margin-bottom:6px;">Index Tags</div>
+        ${tagsHtml}
+      </div>
+    `;
+
+    $("readerLeftActions").innerHTML = "";
+    $("readerRightActions").innerHTML = "";
+
+    if (item.viewUrl || item.downloadUrl) {
+      const extLink = document.createElement("a");
+      extLink.className = "btn small";
+      extLink.href = item.downloadUrl || item.viewUrl;
+      extLink.target = "_blank";
+      extLink.rel = "noopener noreferrer";
+      extLink.textContent = "↗ Open External Link";
+      $("readerRightActions").appendChild(extLink);
+    }
+
+    if (item.dataUrl || item.notesText || item.downloadUrl) {
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "btn primary small";
+      dlBtn.textContent = "⬇ Download";
+      dlBtn.addEventListener("click", () => triggerHoldingDownload(item));
+      $("readerRightActions").appendChild(dlBtn);
+    }
+
+    $("readerBackdrop").classList.add("open");
+    $("readerBackdrop").setAttribute("aria-hidden", "false");
+  }
+
+  function closeReaderDrawer() {
+    $("readerBackdrop").classList.remove("open");
+    $("readerBackdrop").setAttribute("aria-hidden", "true");
+  }
+
+  $("closeReaderBtn").addEventListener("click", closeReaderDrawer);
+  $("readerBackdrop").addEventListener("click", (e) => {
+    if (e.target === $("readerBackdrop")) closeReaderDrawer();
+  });
+
+  // Control Command Catalog Table & CRUD
+  function renderCommandTable() {
+    const tbody = $("commandTableBody");
+    $("commandItemCount").textContent = `${state.holdings.length} ${state.holdings.length === 1 ? "entry" : "entries"}`;
+    tbody.innerHTML = "";
+
+    state.holdings.forEach((item) => {
+      const shelf = getShelfMeta(item.shelf);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>
+          <div style="font-weight:600;">${escapeHtml(item.title)}</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:2px;">
+            ${escapeHtml(item.courseCode || shelf.code)} · ${escapeHtml(shelf.label)}
+          </div>
+        </td>
+        <td>
+          <span class="size-pill ${item.isLargeExternal ? "large-external" : ""}">${escapeHtml(item.sizeLabel || (item.dataUrl ? "Local File" : "Notes / Link"))}</span>
+        </td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn small js-edit-row" type="button">Edit</button>
+            <button class="btn small danger js-del-row" type="button">Remove</button>
+          </div>
+        </td>
+      `;
+
+      tr.querySelector(".js-edit-row").addEventListener("click", () => openItemModal(item));
+      tr.querySelector(".js-del-row").addEventListener("click", () => {
+        openConfirm(
+          "Remove Catalog Holding",
+          `Remove "${item.title}" from your library catalog?`,
+          () => {
+            state.holdings = state.holdings.filter((h) => h.id !== item.id);
+            persistLocalState();
+            renderAll();
+            showToast("Removed holding.");
+          }
+        );
+      });
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function populateItemShelfSelect(selectedId) {
+    const sel = $("itemShelfSelect");
+    const shelves = Array.isArray(state.shelves) && state.shelves.length ? state.shelves : DEFAULT_COURSE_SHELVES;
+    const selectable = shelves.filter((s) => s.id !== "all");
+    const list = selectable.length ? selectable : shelves;
+    const chosen = list.some((s) => s.id === selectedId) ? selectedId : list[0].id;
+    sel.innerHTML = list
+      .map((s) => `<option value="${escapeAttr(s.id)}" ${s.id === chosen ? "selected" : ""}>${escapeHtml(s.label)}</option>`)
+      .join("");
+  }
+
+  function openItemModal(existing = null) {
+    if (!isCommandAuthenticated) {
+      showToast("Unlock Control Command first.");
+      return;
+    }
+    const firstShelfId = (state.shelves.find((s) => s.id !== "all") || state.shelves[0] || { id: "marine-ecology" }).id;
+    editingItemId = existing ? existing.id : null;
+    $("itemModalTitle").textContent = existing ? "Edit Catalog Holding" : "Add Catalog Holding";
+    populateItemShelfSelect(existing ? existing.shelf : (activeShelf !== "all" ? activeShelf : firstShelfId));
+
+    $("itemTitleInput").value = existing ? existing.title || "" : "";
+    $("itemCourseCodeInput").value = existing ? existing.courseCode || "" : "";
+    $("itemAuthorInput").value = existing ? existing.author || "" : "";
+    $("itemSizeLabelInput").value = existing ? existing.sizeLabel || "" : "";
+    $("itemExternalUrlInput").value = existing ? existing.viewUrl || "" : "";
+    $("itemDownloadUrlInput").value = existing ? existing.downloadUrl || "" : "";
+    $("itemLocalFileInput").value = "";
+    $("largeFileWarning").style.display = "none";
+    $("itemTagsInput").value = existing && Array.isArray(existing.tags) ? existing.tags.join(", ") : "";
+    $("itemSummaryInput").value = existing ? existing.notesText || "" : "";
+    $("itemFeaturedCheckbox").checked = existing ? Boolean(existing.featured) : false;
+
+    openItemModal._stagedFile = null;
+    openModal("itemModalBackdrop");
+  }
+
+  $("openAddHoldingBtn").addEventListener("click", () => openItemModal(null));
+
+  $("itemLocalFileInput").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    openItemModal._stagedFile = f || null;
+    const warn = $("largeFileWarning");
+    if (!f) {
+      warn.style.display = "none";
+      return;
+    }
+    const mb = f.size / (1024 * 1024);
+    if (mb > 25) {
+      warn.style.display = "block";
+      warn.innerHTML = `<strong>Large File Notice (${mb.toFixed(1)} MB):</strong> Files above 25 MiB exceed GitHub's web upload limit and can bloat browser storage. Upload 500 MB+ textbooks to Google Drive / external storage and paste the share link above.`;
+    } else if (mb > 2.5) {
+      warn.style.display = "block";
+      warn.innerHTML = `<strong>Storage Note (${mb.toFixed(1)} MB):</strong> Embedded files increase browser storage and exported HTML size. For large textbooks, external links are recommended.`;
+    } else {
+      warn.style.display = "none";
+    }
+    if (!$("itemSizeLabelInput").value.trim()) {
+      $("itemSizeLabelInput").value = mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(f.size / 1024))} KB`;
+    }
+    if (!$("itemTitleInput").value.trim()) {
+      $("itemTitleInput").value = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ");
+    }
+  });
+
+  function readFileDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result || ""));
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(file);
+    });
+  }
+
+  $("saveItemBtn").addEventListener("click", async () => {
+    if (!isCommandAuthenticated) return;
+    const title = $("itemTitleInput").value.trim();
+    if (!title) {
+      showToast("Enter a title for the catalog item.");
+      return;
+    }
+
+    const shelf = $("itemShelfSelect").value || "marine-ecology";
+    const courseCode = $("itemCourseCodeInput").value.trim() || getShelfMeta(shelf).code;
+    const author = $("itemAuthorInput").value.trim();
+    const sizeLabel = $("itemSizeLabelInput").value.trim();
+    const rawViewUrl = $("itemExternalUrlInput").value.trim();
+    const viewUrl = rawViewUrl ? toDrivePreviewUrl(rawViewUrl) : "";
+    const downloadUrl = $("itemDownloadUrlInput").value.trim() || rawViewUrl;
+    const tags = $("itemTagsInput").value
+      .split(",")
+      .map((t) => t.trim().replace(/^#/, ""))
+      .filter(Boolean);
+    const notesText = $("itemSummaryInput").value.trim();
+    const featured = $("itemFeaturedCheckbox").checked;
+    const isLargeExternal = /500\s*mb|\b[5-9]\d{2}\s*mb|\b\d{4,}\s*mb|\b[1-9]\d*\s*gb|external/i.test(
+      `${sizeLabel} ${tags.join(" ")}`
+    );
+
+    let fileDataUrl = "";
+    let fileName = "";
+    let mimeType = "";
+    const staged = openItemModal._stagedFile;
+
+    if (staged) {
+      try {
+        fileDataUrl = await readFileDataUrl(staged);
+        fileName = staged.name;
+        mimeType = staged.type || "application/octet-stream";
+      } catch {
+        showToast("Could not read selected file.");
+        return;
+      }
+    }
+
+    if (editingItemId) {
+      const item = state.holdings.find((h) => h.id === editingItemId);
+      if (item) {
+        item.title = title;
+        item.shelf = shelf;
+        item.courseCode = courseCode;
+        item.author = author;
+        item.sizeLabel = sizeLabel || item.sizeLabel || "";
+        item.isLargeExternal = isLargeExternal;
+        item.viewUrl = viewUrl;
+        item.downloadUrl = downloadUrl;
+        item.tags = tags;
+        item.notesText = notesText;
+        item.featured = featured;
+        if (staged) {
+          item.dataUrl = fileDataUrl;
+          item.fileName = fileName;
+          item.mimeType = mimeType;
+        }
+      }
+      persistLocalState();
+      closeModal("itemModalBackdrop");
+      renderAll();
+      showToast("Updated catalog item.");
+    } else {
+      state.holdings.unshift({
+        id: "holding-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        title,
+        shelf,
+        courseCode,
+        author,
+        sizeLabel,
+        isLargeExternal,
+        viewUrl,
+        downloadUrl,
+        fileName,
+        mimeType,
+        dataUrl: fileDataUrl,
+        notesText,
+        tags,
+        featured,
+        addedAt: Date.now()
+      });
+      persistLocalState();
+      closeModal("itemModalBackdrop");
+      renderAll();
+      showToast("Added holding to catalog.");
+    }
+  });
+
+  // JSON Export / Import & Restore Starters
+  $("exportJsonBtn").addEventListener("click", () => {
+    if (!isCommandAuthenticated) return;
+    const payload = JSON.stringify({ shelves: state.shelves, holdings: state.holdings }, null, 2);
+    const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "UP_Tacloban_Library_Catalog.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+    showToast("Exported catalog JSON.");
+  });
+
+  $("importJsonInput").addEventListener("change", (e) => {
+    if (!isCommandAuthenticated) return;
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        const list = Array.isArray(parsed) ? parsed : parsed.holdings;
+        if (!Array.isArray(list)) {
+          showToast("Invalid catalog JSON format.");
+          return;
+        }
+        if (!Array.isArray(parsed) && Array.isArray(parsed.shelves) && parsed.shelves.length) {
+          state.shelves = normalizeShelves(parsed.shelves);
+        }
+        state.holdings = list;
+        persistLocalState();
+        renderAll();
+        showToast(`Imported ${list.length} catalog holdings.`);
+      } catch {
+        showToast("Could not parse JSON file.");
+      }
+    };
+    reader.readAsText(f);
+    e.target.value = "";
+  });
+
+  $("resetSamplesBtn").addEventListener("click", () => {
+    if (!isCommandAuthenticated) return;
+    openConfirm(
+      "Restore Starter Holdings",
+      "Replace current shelves and holdings with the UP Tacloban BS Biology & Environmental Science starter catalog?",
+      () => {
+        state.shelves = cloneDefaultShelves();
+        state.holdings = createStarterHoldings();
+        activeShelf = "all";
+        persistLocalState();
+        renderAll();
+        showToast("Restored UP Tacloban starter shelves and holdings.");
+      }
+    );
+  });
+
+  // Export Clean Public Viewer HTML (index.html)
+  $("exportPublicIndexBtn").addEventListener("click", () => {
+    if (!isCommandAuthenticated) {
+      showToast("Unlock Control Command first.");
+      return;
+    }
+    try {
+      persistLocalState();
+      const publicPayload = {
+        defaultCommandUnlocked: false,
+        auth: state.auth,
+        shelves: state.shelves,
+        holdings: state.holdings
+      };
+      const serialized = JSON.stringify(publicPayload, null, 2).replace(/<\/script>/gi, "<\\/script>");
+
+      const clone = document.documentElement.cloneNode(true);
+      const bodyClone = clone.querySelector("body");
+      if (bodyClone) {
+        bodyClone.classList.remove("command-active", "dark-reading");
+        bodyClone.querySelectorAll(".modal-backdrop").forEach((m) => {
+          m.classList.remove("open");
+          m.setAttribute("aria-hidden", "true");
+        });
+        const drawer = bodyClone.querySelector("#readerBackdrop");
+        if (drawer) {
+          drawer.classList.remove("open");
+          drawer.setAttribute("aria-hidden", "true");
+        }
+      }
+      const dataTag = clone.querySelector("#library-catalog-data");
+      if (dataTag) {
+        dataTag.textContent = `\n${serialized}\n`;
+      }
+
+      const htmlOut = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      showToast("Exported public index.html — commit to GitHub to publish live.");
+    } catch (err) {
+      console.error(err);
+      showToast("Could not export public index.html.");
+    }
+  });
+
+  // Modal & Confirm Helpers
+  function openModal(id) {
+    const el = $(id);
+    if (el) {
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+    }
+  }
+
+  function closeModal(id) {
+    const el = $(id);
+    if (el) {
+      el.classList.remove("open");
+      el.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  function openConfirm(title, msg, cb) {
+    $("confirmTitle").textContent = title;
+    $("confirmMessage").textContent = msg;
+    pendingConfirmFn = cb;
+    openModal("confirmBackdrop");
+  }
+
+  $("confirmProceedBtn").addEventListener("click", () => {
+    const fn = pendingConfirmFn;
+    pendingConfirmFn = null;
+    closeModal("confirmBackdrop");
+    if (typeof fn === "function") fn();
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+  });
+
+  document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+    bd.addEventListener("click", (e) => {
+      if (e.target === bd) closeModal(bd.id);
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if ($("readerBackdrop").classList.contains("open")) {
+        closeReaderDrawer();
+        return;
+      }
+      document.querySelectorAll(".modal-backdrop.open").forEach((m) => closeModal(m.id));
+    }
+  });
+
+  $("searchInput").addEventListener("input", (e) => {
+    searchTerm = e.target.value;
+    renderViewerGrid();
+  });
+
+  $("sortSelect").addEventListener("change", (e) => {
+    sortMode = e.target.value;
+    renderViewerGrid();
+  });
+
+  function renderAll() {
+    renderShelves();
+    renderViewerGrid();
+    if (isCommandAuthenticated && document.body.classList.contains("command-active")) {
+      renderCommandTable();
+      renderCommandShelves();
+    }
+  }
+
+  persistLocalState();
+  renderAll();
+})();
+</script>
+
+</body></html>
